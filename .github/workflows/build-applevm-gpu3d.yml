@@ -6,6 +6,7 @@ on:
     branches: [ main ]
     paths:
       - '.github/workflows/build-applevm-gpu3d.yml'
+      - 'apply_guard.py'
 
 permissions:
   contents: write
@@ -24,7 +25,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Assemble merged source (upstream 0071d69 + AppleVM 3D patch + iPadOS 16.6.1 adaptation)
+      - name: Assemble merged source (upstream 0071d69 + AppleVM 3D patch + iPadOS 16.6.1 adaptation + boot guard)
         run: |
           set -euo pipefail
           mkdir -p work
@@ -46,10 +47,11 @@ jobs:
           curl -L --retry 4 -f -sS -o /tmp/adapt.py "$ADAPT_URL"
           head -c 200 /tmp/adapt.py; echo
           python3 /tmp/adapt.py "$PWD"
-          echo '--- changed after adaptation ---'
+          python3 "$GITHUB_WORKSPACE/apply_guard.py" "$PWD"
+          echo '--- changed after adaptation + guard ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
@@ -146,6 +148,24 @@ jobs:
           ls -lh build/Windows11GPU.ipa
           shasum -a 256 build/Windows11GPU.ipa
 
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows11GPU-ipa
+          path: work/src/build/Windows11GPU.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish IPA to GitHub Release (public download)
+        working-directory: work/src
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view gpu3d-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create gpu3d-latest --repo "$GITHUB_REPOSITORY" --title 'Windows 11 GPU3D (iPadOS 16.6.1 build)' --notes "Auto-built by Actions run ${{ github.run_number }}; source: branch gpu3d-merged"
+          gh release upload gpu3d-latest build/Windows11GPU.ipa --repo "$GITHUB_REPOSITORY" --clobber
+          echo "download: https://github.com/$GITHUB_REPOSITORY/releases/download/gpu3d-latest/Windows11GPU.ipa"
+
       - name: Build diagnostics (always)
         if: always()
         run: |
@@ -154,11 +174,3 @@ jobs:
           ls -la
           echo '--- deps build logs (tail) ---'
           for f in work/ios_deps_build/*.log; do if [ -f "$f" ]; then echo "=== $f ==="; tail -n 30 "$f"; fi; done
-
-      - name: Upload IPA artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Windows11GPU-ipa
-          path: work/src/build/Windows11GPU.ipa
-          if-no-files-found: error
-          retention-days: 30
