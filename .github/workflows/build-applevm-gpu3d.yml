@@ -10,6 +10,7 @@ on:
       - 'apply_refresh.py'
       - 'apply_hidpi.py'
       - 'apply_metalval.py'
+      - 'patch_dxmt.py'
 
 permissions:
   contents: write
@@ -57,7 +58,7 @@ jobs:
           echo '--- changed after adaptation + guard + refresh + hidpi + metalval ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + guard gen 3'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
@@ -127,6 +128,12 @@ jobs:
           for f in arch-installer.img.z arch-code.fd.z arch-vars.fd.z; do if [ -f "$APP_SRC/$f" ]; then cp "$APP_SRC/$f" "$APP/"; fi; done
           du -sh "$APP"
           ls -la "$APP" | head -40
+
+      - name: Patch DXMT (A8Unorm: drop Color/Blend/MSAA/Resolve caps so iPadOS 16 Metal validation does not abort)
+        working-directory: work/src
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/patch_dxmt.py" "build/Release-iphoneos/WindowsiOS.app"
 
       - name: Sign (ldid) frameworks + app, verify, package IPA
         working-directory: work/src

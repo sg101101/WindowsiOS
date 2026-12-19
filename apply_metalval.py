@@ -6,20 +6,27 @@ Evidence (ipadlogs/winvm.prev.log, 3D boot on iPad Pro M2 / iPadOS 16.6.1):
   pixelFormat, for color render target(0), MTLPixelFormatA8Unorm is not color renderable.'
   ... Blending is enabled for render target 0; however, the pixelformat
   MTLPixelFormatA8Unorm for this render target is not blendable.'
-The assertion comes from the Metal validation layer inside DXMT's render-pipeline
+The assert comes from the Metal validation layer inside DXMT's render-pipeline
 creation (DXMT's format table marks A8Unorm as a colour/blendable target); the
 abort takes the whole app down, the 3D boot guard records "tripped" and every
 later boot falls back to the 2D device (ramfb 800x600 -> blurry, no resolution
-control).  The 3D environment here is run under debug validation on iPadOS 16.
+control).
+
+Note (learned the hard way): MTL_DEBUG_LAYER=0 does NOT disable that check -- the
+crash report of the env-var build (WindowsiOS-2026-12-20-045351.ips) still shows
+AGXMetalG14G createRenderPipeline -> validateWithDevice -> MTLReportFailure ->
+abort.  DXMT's descriptor validation is always on; the real fix is patch_dxmt.py
+(stop advertising A8Unorm as a colour render target).  The setenv below is kept
+(no harm), and the guard generation is bumped so a new build retries 3D once.
 
 This script:
   1. sets MTL_DEBUG_LAYER=0 / MTL_SHADER_VALIDATION=0 at the very start of the
      process: -[WinIOSBridge init] (reached from VMViewModel.init, before any
      MTLCreateSystemDefaultDevice / CAMetalLayer exists) and in
      WindowsiOSApp.init();
-  2. renames the guard state file gpu3d_guard.txt -> gpu3d_guard2.txt, so this
-     build gets one fresh 3D attempt even though the old guard says "tripped"
-     (the old file is left in place, ignored).
+  2. renames the guard state file gpu3d_guard.txt -> gpu3d_guard3.txt, so this
+     build gets one fresh 3D attempt even though an older guard says "tripped"
+     (older guard files are left in place, ignored).
 
 Idempotent.  Usage: python3 apply_metalval.py <src-root>
 """
@@ -50,11 +57,11 @@ def patch(root: str) -> int:
         print("already patched: -[WinIOSBridge init]")
 
     # 2) fresh guard file name for this build generation
-    if "gpu3d_guard2.txt" not in s:
+    if "gpu3d_guard3.txt" not in s:
         n = s.count("gpu3d_guard.txt")
         assert n >= 2, f"expected >=2 gpu3d_guard.txt refs, got {n}"
-        s = s.replace("gpu3d_guard.txt", "gpu3d_guard2.txt")
-        print(f"renamed guard state file ({n} refs) -> gpu3d_guard2.txt")
+        s = s.replace("gpu3d_guard.txt", "gpu3d_guard3.txt")
+        print(f"renamed guard state file ({n} refs) -> gpu3d_guard3.txt")
     else:
         print("already renamed: guard state file")
     bridge.write_text(s, encoding="utf-8")
