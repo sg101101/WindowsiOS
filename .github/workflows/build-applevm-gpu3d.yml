@@ -1,0 +1,164 @@
+name: 'Build Windows11 GPU3D IPA (AppleVM 3D merge + iPadOS 16.6.1)'
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-applevm-gpu3d.yml'
+
+permissions:
+  contents: write
+
+env:
+  UPSTREAM_ZIP: 'https://codeload.github.com/ammaarreshi/WindowsiOS/zip/0071d6975287fd720b9046dfd3bd80b6f2aa765e'
+  APPLEVM_ZIP: 'https://codeload.github.com/zktfjcksxk-spec/AppleVM/zip/refs/heads/main'
+  APPLEVM_IPA: 'https://github.com/zktfjcksxk-spec/AppleVM/releases/download/v1.0/AppleVM-unsigned.ipa'
+  ADAPT_URL: 'https://aka.doubaocdn.com/s/tmDVjMXx8a'
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 240
+    steps:
+      - name: Checkout (fork: workflow only)
+        uses: actions/checkout@v4
+
+      - name: Assemble merged source (upstream 0071d69 + AppleVM 3D patch + iPadOS 16.6.1 adaptation)
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          cd work
+          curl -L --retry 4 -sS -o upstream.zip "$UPSTREAM_ZIP"
+          unzip -q -o upstream.zip
+          mv WindowsiOS-0071d69* src
+          cd src
+          git init -q .
+          git config user.email ci@local
+          git config user.name ci
+          git add -A
+          git commit -qm 'upstream ammaarreshi/WindowsiOS @0071d69'
+          curl -L --retry 4 -sS -o /tmp/applevm.zip "$APPLEVM_ZIP"
+          rm -rf /tmp/applevm
+          unzip -q /tmp/applevm.zip -d /tmp/applevm
+          git apply --whitespace=nowarn --verbose /tmp/applevm/AppleVM-main/source/windowsios-full.patch
+          ls -la devices/virtio_gpu.c devices/virtio_gpu3d.c
+          curl -L --retry 4 -f -sS -o /tmp/adapt.py "$ADAPT_URL"
+          head -c 200 /tmp/adapt.py; echo
+          python3 /tmp/adapt.py "$PWD"
+          echo '--- changed after adaptation ---'
+          git status --short | head -30
+          git add -A
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation'
+          git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
+          echo 'merged editable source pushed to branch gpu3d-merged'
+
+      - name: Toolchain info
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -m
+          xcodebuild -version
+          echo SDK: $(xcrun --sdk iphoneos --show-sdk-version)
+          sysctl -n hw.memsize hw.ncpu
+          df -h /
+
+      - name: Install build tools (Homebrew)
+        run: |
+          set -euo pipefail
+          brew install xcodegen meson ninja pkg-config ldid
+          if [ ! -x /opt/homebrew/bin/python3 ]; then brew install python; fi
+          ls -l /opt/homebrew/bin/python3
+          xcodegen --version
+          meson --version
+          ninja --version
+          pkg-config --version
+          ldid -version || true
+
+      - name: Build iOS dependencies (libffi 3.5.0 + glib 2.83.0 + libslirp 4.9.1)
+        working-directory: work/src
+        run: |
+          set -euo pipefail
+          chmod +x scripts/build_ios_deps.sh
+          ./scripts/build_ios_deps.sh
+          ls -lh ios/deps/lib
+
+      - name: Build libwinvm.a (device arm64, with virtio-gpu 2D / 3D)
+        working-directory: work/src
+        run: |
+          set -euo pipefail
+          make ios-lib
+          ls -lh build/ios/libwinvm.a
+          lipo -info build/ios/libwinvm.a
+          nm -g build/ios/libwinvm.a | grep -E 'hv_virtio_gpu3d_create|hv_virtio_gpu_create|hv_virtio_enable_msix' | head -5
+
+      - name: Generate Xcode project & build unsigned app
+        working-directory: work/src
+        run: |
+          set -euo pipefail
+          (cd ios && xcodegen generate --spec project.yml)
+          xcodebuild -project ios/WindowsiOS.xcodeproj -target WindowsiOS -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=16.0 CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Fetch 3D frameworks (from AppleVM-unsigned.ipa) and embed into app
+        working-directory: work/src
+        run: |
+          set -euo pipefail
+          curl -L --retry 5 -sS -o /tmp/AppleVM-unsigned.ipa "$APPLEVM_IPA"
+          ls -lh /tmp/AppleVM-unsigned.ipa
+          rm -rf /tmp/avm
+          mkdir -p /tmp/avm
+          unzip -q -o /tmp/AppleVM-unsigned.ipa -d /tmp/avm
+          APP_SRC=$(ls -d /tmp/avm/Payload/*.app | head -1)
+          echo source app: "$APP_SRC"
+          ls "$APP_SRC/Frameworks"
+          APP=build/Release-iphoneos/WindowsiOS.app
+          mkdir -p "$APP/Frameworks"
+          cp -R "$APP_SRC/Frameworks/"*.framework "$APP/Frameworks/"
+          if [ -d "$APP_SRC/vulkan" ]; then cp -R "$APP_SRC/vulkan" "$APP/"; fi
+          if [ -f "$APP_SRC/winkit.img" ]; then cp "$APP_SRC/winkit.img" "$APP/"; echo 'winkit.img embedded'; else echo 'WARNING: no winkit.img in source app'; fi
+          for f in arch-installer.img.z arch-code.fd.z arch-vars.fd.z; do if [ -f "$APP_SRC/$f" ]; then cp "$APP_SRC/$f" "$APP/"; fi; done
+          du -sh "$APP"
+          ls -la "$APP" | head -40
+
+      - name: Sign (ldid) frameworks + app, verify, package IPA
+        working-directory: work/src
+        run: |
+          set -euo pipefail
+          APP=build/Release-iphoneos/WindowsiOS.app
+          for fw in "$APP/Frameworks"/*.framework; do
+            n=$(basename "$fw" .framework)
+            rm -rf "$fw/_CodeSignature"
+            if [ -f "$fw/$n" ]; then ldid -S "$fw/$n" && echo signed "$n"; else echo WARN no binary at "$fw/$n"; fi
+          done
+          ldid -Sios/WindowsiOS.entitlements "$APP/WindowsiOS"
+          echo '--- entitlements ---'
+          ldid -e "$APP/WindowsiOS" | head -40
+          echo '--- Info.plist ---'
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP/Info.plist"
+          lipo -info "$APP/WindowsiOS"
+          ls -la "$APP/WindowsiOS"
+          rm -rf build/Payload build/Windows11GPU.ipa
+          mkdir -p build/Payload
+          cp -R "$APP" build/Payload/
+          (cd build && zip -qry Windows11GPU.ipa Payload)
+          ls -lh build/Windows11GPU.ipa
+          shasum -a 256 build/Windows11GPU.ipa
+
+      - name: Build diagnostics (always)
+        if: always()
+        run: |
+          set +e
+          echo '--- workspace ---'
+          ls -la
+          echo '--- deps build logs (tail) ---'
+          for f in work/ios_deps_build/*.log; do if [ -f "$f" ]; then echo "=== $f ==="; tail -n 30 "$f"; fi; done
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows11GPU-ipa
+          path: work/src/build/Windows11GPU.ipa
+          if-no-files-found: error
+          retention-days: 30
