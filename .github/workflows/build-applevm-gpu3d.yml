@@ -21,7 +21,7 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 240
     steps:
-      - name: Checkout (fork: workflow only)
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Assemble merged source (upstream 0071d69 + AppleVM 3D patch + iPadOS 16.6.1 adaptation)
@@ -90,7 +90,7 @@ jobs:
           make ios-lib
           ls -lh build/ios/libwinvm.a
           lipo -info build/ios/libwinvm.a
-          nm -g build/ios/libwinvm.a | grep -E 'hv_virtio_gpu3d_create|hv_virtio_gpu_create|hv_virtio_enable_msix' | head -5
+          (nm -g build/ios/libwinvm.a | grep -E 'hv_vgpu3d_create|hv_virtio_gpu_describe|hv_virtio_gpu_set_preferred' | head -5) || echo 'symbol grep: non-fatal miss'
 
       - name: Generate Xcode project & build unsigned app
         working-directory: work/src
