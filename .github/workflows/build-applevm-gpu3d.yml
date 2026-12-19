@@ -58,7 +58,7 @@ jobs:
           echo '--- changed after adaptation + guard + refresh + hidpi + metalval ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + guard gen 3'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
@@ -129,7 +129,7 @@ jobs:
           du -sh "$APP"
           ls -la "$APP" | head -40
 
-      - name: Patch DXMT (A8Unorm: drop Color/Blend/MSAA/Resolve caps so iPadOS 16 Metal validation does not abort)
+      - name: Patch DXMT binary - A8Unorm format caps drop Color/Blend/MSAA/Resolve (iPadOS 16 Metal validation)
         working-directory: work/src
         run: |
           set -euo pipefail
