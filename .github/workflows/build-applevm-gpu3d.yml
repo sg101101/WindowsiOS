@@ -9,6 +9,7 @@ on:
       - 'apply_guard.py'
       - 'apply_refresh.py'
       - 'apply_hidpi.py'
+      - 'apply_metalval.py'
 
 permissions:
   contents: write
@@ -52,10 +53,11 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply_guard.py" "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_refresh.py" "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_hidpi.py" "$PWD"
-          echo '--- changed after adaptation + guard + refresh + hidpi ---'
+          python3 "$GITHUB_WORKSPACE/apply_metalval.py" "$PWD"
+          echo '--- changed after adaptation + guard + refresh + hidpi + metalval ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
