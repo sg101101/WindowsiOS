@@ -1,0 +1,157 @@
+--- a/ios/project.yml
++++ b/ios/project.yml
+@@ -2,16 +2,12 @@
+ options:
+   bundleIdPrefix: me.ammaar
+   deploymentTarget:
+-    iOS: "17.0"
++    iOS: "16.0"
+   xcodeVersion: "16.0"
+ 
+ settings:
+   base:
+-    DEVELOPMENT_TEAM: 7S264298H8
+-    CODE_SIGN_STYLE: Manual
+-    CODE_SIGN_IDENTITY: "Apple Development"
+-    PROVISIONING_PROFILE_SPECIFIER: "WindowsiOS Duo Dev"
+-    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
++    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+     TARGETED_DEVICE_FAMILY: "1,2"
+     SWIFT_VERSION: "5.0"
+     ENABLE_USER_SCRIPT_SANDBOXING: NO
+@@ -36,6 +32,7 @@
+         UIFileSharingEnabled: true
+         LSSupportsOpeningDocumentsInPlace: true
+         UIStatusBarHidden: true
++        UIRequiresFullScreen: true
+         UIViewControllerBasedStatusBarAppearance: false
+         NSMicrophoneUsageDescription: "Windows 11 and Antigravity use your iPhone Duo microphone for live voice input and audio capture."
+         UIBackgroundModes:
+@@ -54,13 +51,11 @@
+       path: WindowsiOS.entitlements
+       properties:
+         get-task-allow: true
++        com.apple.developer.kernel.increased-memory-limit: true
+     settings:
+       base:
+         PRODUCT_BUNDLE_IDENTIFIER: me.ammaar.windowsios
+         PRODUCT_NAME: WindowsiOS
+-        CODE_SIGN_STYLE: Manual
+-        CODE_SIGN_IDENTITY: "Apple Development: Ammaar Reshi (6U8W89GC8D)"
+-        PROVISIONING_PROFILE_SPECIFIER: "WindowsiOS Duo Dev"
+         TARGETED_DEVICE_FAMILY: "1,2"
+         SWIFT_OBJC_BRIDGING_HEADER: $(PROJECT_DIR)/Sources/Native/WindowsiOS-Bridging-Header.h
+         HEADER_SEARCH_PATHS:
+--- a/Makefile
++++ b/Makefile
+@@ -71,7 +71,7 @@
+ 
+ # ---- iOS static library target: build/ios/libwinvm.a ----
+ IOS_SDK = $(shell xcrun --sdk iphoneos --show-sdk-path)
+-IOS_CC = xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=17.0 -isysroot $(IOS_SDK)
++IOS_CC = xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot $(IOS_SDK)
+ IOS_SLIRP_INC ?= ios/deps/include/slirp
+ IOS_CFLAGS = -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -I$(IOS_SLIRP_INC)
+ IOS_OBJCFLAGS = -fobjc-arc -Wall -Wextra -O2 -g -Icore -Ihost -Idevices
+--- a/scripts/build_ios_deps.sh
++++ b/scripts/build_ios_deps.sh
+@@ -19,7 +19,7 @@
+ 
+ ARCH=arm64
+ SDK=iphoneos
+-SDKMINVER=17.0
++SDKMINVER=16.0
+ NCPU="$(sysctl -n hw.ncpu)"
+ SDKROOT="$(xcrun --sdk $SDK --show-sdk-path)"
+ CFLAGS_TARGET="-target $ARCH-apple-ios$SDKMINVER"
+--- a/ios/Sources/WindowsiOSApp.swift
++++ b/ios/Sources/WindowsiOSApp.swift
+@@ -13,7 +13,7 @@
+                 .onAppear {
+                     viewModel.onAppBecameActive()
+                 }
+-                .onChange(of: scenePhase) { _, newPhase in
++                .onChange(of: scenePhase) { newPhase in
+                     if newPhase == .active {
+                         viewModel.onAppBecameActive()
+                     } else if newPhase == .background {
+--- a/ios/Sources/SessionView.swift
++++ b/ios/Sources/SessionView.swift
+@@ -40,7 +40,7 @@
+                         .frame(maxHeight: .infinity, alignment: laptopActive ? .top : .center)
+                 }
+             }
+-            .onChange(of: size) { _, newSize in
++            .onChange(of: size) { newSize in
+                 WinIOSBridge.shared.updateScreenSize(newSize, scale: UIScreen.main.scale)
+             }
+             .sheet(item: $vm.activeSafariURL) { item in
+--- a/ios/Sources/VMViewModel.swift
++++ b/ios/Sources/VMViewModel.swift
+@@ -258,21 +258,13 @@
+     }
+ 
+     func requestStikDebugJIT() {
+-        guard let bundleID = Bundle.main.bundleIdentifier else { return }
+-        var urlStr = "stikjit://enable-jit?bundle-id=\(bundleID)&pid=\(getpid())"
+-        if let scriptPath = Bundle.main.path(forResource: "henge-jit", ofType: "js"),
+-           let script = try? String(contentsOfFile: scriptPath, encoding: .utf8),
+-           let data = script.data(using: .utf8) {
+-            let b64 = data.base64EncodedString()
+-                .replacingOccurrences(of: "+", with: "-")
+-                .replacingOccurrences(of: "/", with: "_")
+-                .trimmingCharacters(in: CharacterSet(charactersIn: "="))
+-            if let encoded = b64.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) {
+-                urlStr += "&script-data=\(encoded)"
+-            }
+-        }
+-        if let url = URL(string: urlStr) {
+-            UIApplication.shared.open(url, options: [:], completionHandler: nil)
+-        }
+-    }
+-}
++        // iPadOS 16.6.1 + TrollStore (>= 2.0.12)：让 TrollStore 的 RootHelper
++        // ptrace 附加本进程并置位 CS_DEBUGGED。winios_jit_acquire() 的
++        // pre-iOS 26 回退分支靠这一标记获得 RX 映射并完成 JIT 自检。
++        // （上游的 stikjit:// 需要 iOS 17.4+ 的 StikDebug，16.6.1 不可用）
++        let bundleID = Bundle.main.bundleIdentifier ?? "me.ammaar.windowsios"
++        guard let encoded = bundleID.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed),
++              let url = URL(string: "apple-magnifier://enable-jit?bundle-id=\(encoded)") else { return }
++        UIApplication.shared.open(url, options: [:], completionHandler: nil)
++    }
++}
+--- a/ios/Sources/Native/winios_jit.c
++++ b/ios/Sources/Native/winios_jit.c
+@@ -230,8 +230,10 @@
+                     WinIosDualMapping m = {(uint8_t *)rw, rx, bytes};
+                     if (jit_selftest(&m)) {
+                         g_mapping = m;
++                        prealloc_ledger_exempt_ram(); /* 失败会自动回退到文件映射，不影响启动 */
+                         atomic_store(&g_jit_live, true);
+-                        set_status("Live (%zu MiB plain RX/RW)", bytes >> 20);
++                        set_status("Live (%zu MiB plain RX/RW, %llu MiB RAM)", bytes >> 20,
++                                   (unsigned long long)(g_guest_ram_bytes >> 20));
+                         return true;
+                     }
+                 }
+--- a/ios/Sources/Info.plist
++++ b/ios/Sources/Info.plist
+@@ -36,6 +36,8 @@
+ 	<dict/>
+ 	<key>UIStatusBarHidden</key>
+ 	<true/>
++	<key>UIRequiresFullScreen</key>
++	<true/>
+ 	<key>UISupportedInterfaceOrientations</key>
+ 	<array>
+ 		<string>UIInterfaceOrientationLandscapeLeft</string>
+--- a/ios/WindowsiOS.entitlements
++++ b/ios/WindowsiOS.entitlements
+@@ -4,5 +4,7 @@
+ <dict>
+ 	<key>get-task-allow</key>
+ 	<true/>
++	<key>com.apple.developer.kernel.increased-memory-limit</key>
++	<true/>
+ </dict>
+ </plist>
