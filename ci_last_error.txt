@@ -1,2 +1,17 @@
+job=156081048470
+http=200 size=224241
+-rw-r--r-- 1 runner runner 224241 Dec 20 05:05 /tmp/joblog.zip
+﻿2026-12-20T04:56:47.3314820Z Current runner version: '2.338.2'
+2026-12-20T04:56:47.3330870Z ##[group]Runner Image Provisioner
+2026-12-20T04:56:47.3331380Z Hosted Compute Agent
+2026-12-20T04:56:47.3331760Z Version: 20261207.648
+2026-12-20T04:56:47.3332170Z Commit: 28fb6ac5947595b6550f32bd231881ac1
+[/tmp/joblog.zip]
+  End-of-central-directory signature not found.  Either this file is not
+  a zipfile, or it constitutes one disk of a multi-part archive.  In the
+  latter case the central directory and zipfile comment will be found on
+  the last disk(s) of this archive.
+unzip:  cannot find zipfile directory in one of /tmp/joblog.zip or
+        /tmp/joblog.zip.zip, and cannot find /tmp/joblog.zip.ZIP, period.
 
 ===== error lines =====
