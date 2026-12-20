@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Binary-patch dxmt-native (AppleVM 3D stack / DXMT) for iPadOS 16.6.1 Metal.
 
-Two patches, both located through the Mach-O symbol table (no raw byte search):
+Three patches, all located through the Mach-O symbol table (no raw byte search):
 
 1. FormatCapabilityInspector::Inspect  (run#6)
    mov w10, #0xefe -> mov w10, #0xe46   (stop advertising A8Unorm as colour/blend target)
@@ -34,6 +34,40 @@ Two patches, both located through the Mach-O symbol table (no raw byte search):
      str  w0, [x27, x22, lsl #2]
      ret
 
+3. ClearRenderTargetContext::begin(Rc<Texture>, TextureViewKey)  (run#12 / v12)
+   ClearView(rect) on a D3D11 A8_UNORM render target still aborted on v11 (both
+   13:51:02 and 13:59:56 crash reports):
+     dxmt::ClearRenderTargetContext::begin
+       -> device_.newRenderPipelineState(pipeline_info, err)      (begin+0x28c)
+       -> validateWithDevice:4170: failed assertion `Render Pipeline Descriptor Validation
+          pixelFormat, for color render target(0), MTLPixelFormatA8Unorm is not color renderable.`
+   begin() reads `format = texture->pixelFormat(view)` and copies that straight into
+   pipeline_info.colors[0].pixel_format AND binds the same view as the pass colour
+   attachment.  Patch (2) does not cover this path (different code).
+
+   Fix at begin+0x6c (0xf763c: `stur w0, [x29, #-0x74]` right after the format load):
+     if format == A8Unorm:
+         view   = texture->checkViewUseFormat(view, R8Unorm)   // R8Unorm MTL texture view
+         format = R8Unorm                                      // of the same A8Unorm storage
+   (same trick DXMT itself uses for GenerateMips: "mipmap generation of a8unorm is
+   borked, so use a r8unorm view").  The PSO is then built for R8Unorm and the colour
+   attachment is the R8Unorm view, so Metal validation passes and the data lands in
+   the single 8-bit channel that an A8_UNORM sample reads back.
+
+   Trampoline at 0xf763c -> cave 0x13c3100:
+     stur w0, [x29, #-0x74]          ; original instruction
+     cmp  w0, #1
+     b.ne done
+     mov  x0, x22                    ; texture*
+     mov  x1, x21                    ; TextureViewKey
+     mov  w2, #10                    ; WMTPixelFormatR8Unorm
+     bl   Texture::checkViewUseFormat
+     mov  x21, x0                    ; view = returned R8Unorm array-able view key
+     mov  w0, #10
+     stur w0, [x29, #-0x74]
+   done:
+     b    0xf7640                    ; back into begin(), format now in w0 / stack slot
+
 Idempotent.  Usage: python3 patch_dxmt.py <path/to/WindowsiOS.app>   (CI, after frameworks are copied)
 """
 import pathlib
@@ -57,6 +91,50 @@ CAVE_WORDS = [
     0xB8367B60,  # str  w0, [x27, x22, lsl #2]
     0xD65F03C0,  # ret
 ]
+
+# ---- patch 3: ClearRenderTargetContext::begin, A8Unorm clear PSO (v12) ----
+BEGIN_SYM = b"__ZN4dxmt24ClearRenderTargetContext5beginENS_2RcINS_7TextureEEENS_14TextureViewKeyE"
+CVF_SYM = b"__ZN4dxmt7Texture18checkViewUseFormatENS_14TextureViewKeyE14WMTPixelFormat"
+BEGIN_SITE_OFF = 0x6C          # 0xf75d0 + 0x6c = 0xf763c
+ORIG_SITE_WORD = 0xB818C3A0    # stur w0, [x29, #-0x74]
+CAVE3_ADDR = 0x13C3100         # second half of the __TEXT tail (first cave ends 0x13c3014)
+A8UNORM = 1
+R8UNORM = 10
+
+
+def _b(pc, target):
+    off = (target - pc) >> 2
+    assert -0x2000000 <= off < 0x2000000 and (target - pc) % 4 == 0
+    return 0x14000000 | (off & 0x03FFFFFF)
+
+
+def _bl(pc, target):
+    off = (target - pc) >> 2
+    assert -0x2000000 <= off < 0x2000000 and (target - pc) % 4 == 0
+    return 0x94000000 | (off & 0x03FFFFFF)
+
+
+def _bcond(pc, target, cond):
+    off = (target - pc) >> 2
+    assert -0x40000 <= off < 0x40000 and (target - pc) % 4 == 0
+    return 0x54000000 | ((off & 0x7FFFF) << 5) | cond
+
+
+def cave3_words(begin_addr, cvf_addr, site_addr):
+    c = CAVE3_ADDR
+    return [
+        0xB818C3A0,                       # c+0x00 stur w0, [x29, #-0x74]   (original insn)
+        0x7100041F,                       # c+0x04 cmp  w0, #1
+        _bcond(c + 0x08, c + 0x28, 1),    # c+0x08 b.ne c+0x28 (done)
+        0xAA1603E0,                       # c+0x0c mov  x0, x22   (texture*)
+        0xAA1503E1,                       # c+0x10 mov  x1, x21   (view key)
+        0x52800142,                       # c+0x14 mov  w2, #10   (WMTPixelFormatR8Unorm)
+        _bl(c + 0x18, cvf_addr),          # c+0x18 bl   checkViewUseFormat
+        0xAA0003F5,                       # c+0x1c mov  x21, x0   (view = r8 view)
+        0x52800140,                       # c+0x20 mov  w0, #10   (format = R8Unorm)
+        0xB818C3A0,                       # c+0x24 stur w0, [x29, #-0x74]
+        _b(c + 0x28, site_addr + 4),      # c+0x28 b    begin+0x70 (0xf7640)
+    ]
 
 
 def _parse(data: bytes):
@@ -131,6 +209,33 @@ def patch_binary(path: pathlib.Path) -> bool:
         struct.pack_into("<I", data, voff_s, bl_word)
         print(f"patched: ctor {hex(ctor)}+0x{CTOR_STR_OFF:x} @ file {hex(voff_s)}: "
               f"str w0,[x27,x22,lsl#2] -> bl {hex(CAVE_ADDR)} (cave @ file {hex(cave_off)})")
+        changed = True
+
+    # ---- 3) ClearRenderTargetContext::begin : A8Unorm clear PSO -> R8Unorm view + format ----
+    begin_addr = syms.get(BEGIN_SYM)
+    assert begin_addr is not None, "ClearRenderTargetContext::begin symbol not found"
+    assert begin_addr == 0xF75D0, f"begin moved: {hex(begin_addr)}"
+    cvf_addr = syms.get(CVF_SYM)
+    assert cvf_addr is not None, "Texture::checkViewUseFormat symbol not found"
+    site_addr = begin_addr + BEGIN_SITE_OFF
+    assert site_addr == 0xF763C, f"begin layout changed: site {hex(site_addr)}"
+    words = cave3_words(begin_addr, cvf_addr, site_addr)
+    bl_site = _bl(site_addr, CAVE3_ADDR)
+    voff_3 = file_off(site_addr)
+    cave3_off = file_off(CAVE3_ADDR)
+    assert 0x13C3014 <= CAVE3_ADDR and CAVE3_ADDR + len(words) * 4 <= 0x13C4000, "cave3 outside __TEXT tail"
+    cur3, = struct.unpack_from("<I", data, voff_3)
+    cave3_now = [struct.unpack_from("<I", data, cave3_off + 4 * i)[0] for i in range(len(words))]
+    if cur3 == bl_site and cave3_now == words:
+        print(f"already patched: ClearRenderTargetContext::begin trampoline at cave {hex(CAVE3_ADDR)}")
+    else:
+        assert cur3 == ORIG_SITE_WORD, f"unexpected instruction at begin+0x6c ({hex(voff_3)}): {hex(cur3)}"
+        assert all(w == 0 for w in cave3_now), f"cave3 {hex(CAVE3_ADDR)} not zero: {cave3_now}"
+        for i, w in enumerate(words):
+            struct.pack_into("<I", data, cave3_off + 4 * i, w)
+        struct.pack_into("<I", data, voff_3, bl_site)
+        print(f"patched: begin {hex(site_addr)} @ file {hex(voff_3)}: stur -> bl {hex(CAVE3_ADDR)} "
+              f"(cave3 @ file {hex(cave3_off)}, {len(words)} words)")
         changed = True
 
     if changed:
