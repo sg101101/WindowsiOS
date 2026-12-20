@@ -1,0 +1,318 @@
+unner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ptrcheck-D47DF4EUF4129943KF0GOBQJF.scan
+2026-12-20T04:58:37.4797890Z     cd /
+2026-12-20T04:58:37.4798850Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ptrcheck-D47DF4EUF4129943KF0GOBQJF.scan
+2026-12-20T04:58:37.4799400Z 
+2026-12-20T04:58:37.4799930Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdbool-B98L6YL3I58O27SSFIXSRT8P5.scan
+2026-12-20T04:58:37.4800860Z     cd /
+2026-12-20T04:58:37.4801610Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdbool-B98L6YL3I58O27SSFIXSRT8P5.scan
+2026-12-20T04:58:37.4804070Z 
+2026-12-20T04:58:37.4804600Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation1-BNXOUW8259RSEM1XNHCFTYNFB.scan
+2026-12-20T04:58:37.4805700Z     cd /
+2026-12-20T04:58:37.4806390Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation1-BNXOUW8259RSEM1XNHCFTYNFB.scan
+2026-12-20T04:58:37.4807340Z 
+2026-12-20T04:58:37.4808070Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation2-24IIICZVREVF70FL8XSWOVW7T.scan
+2026-12-20T04:58:37.4808930Z     cd /
+2026-12-20T04:58:37.4809660Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation2-24IIICZVREVF70FL8XSWOVW7T.scan
+2026-12-20T04:58:37.4810580Z 
+2026-12-20T04:58:37.4811270Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_limits-7S4QVIJABC7SDBAPUO8M0YJVI.scan
+2026-12-20T04:58:37.4812130Z     cd /
+2026-12-20T04:58:37.4812820Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_limits-7S4QVIJABC7SDBAPUO8M0YJVI.scan
+2026-12-20T04:58:37.4813450Z 
+2026-12-20T04:58:37.4814090Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdint-AGB1JPMML1C75AKWC9YVIRDKD.scan
+2026-12-20T04:58:37.4814800Z     cd /
+2026-12-20T04:58:37.4815430Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdint-AGB1JPMML1C75AKWC9YVIRDKD.scan
+2026-12-20T04:58:37.4816180Z 
+2026-12-20T04:58:37.4816820Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation3-E5WBHCBDEHW1XUFJCBRUU4QQE.scan
+2026-12-20T04:58:37.4817640Z     cd /
+2026-12-20T04:58:37.4818330Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation3-E5WBHCBDEHW1XUFJCBRUU4QQE.scan
+2026-12-20T04:58:37.4820230Z 
+2026-12-20T04:58:37.4821130Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdatomic-7J1RY6GDD57PKVDAZG5J0R9I9.scan
+2026-12-20T04:58:37.4822930Z     cd /
+2026-12-20T04:58:37.4823690Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdatomic-7J1RY6GDD57PKVDAZG5J0R9I9.scan
+2026-12-20T04:58:37.4824590Z 
+2026-12-20T04:58:37.4825170Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_inttypes-ES25O2KD7MGH22A6MAYN54PPF.scan
+2026-12-20T04:58:37.4826140Z     cd /
+2026-12-20T04:58:37.4827210Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_inttypes-ES25O2KD7MGH22A6MAYN54PPF.scan
+2026-12-20T04:58:37.4827840Z 
+2026-12-20T04:58:37.4828330Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Darwin-5P2QIO8BHRLX94REDGGCP35NZ.scan
+2026-12-20T04:58:37.4829400Z     cd /
+2026-12-20T04:58:37.4830370Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Darwin-5P2QIO8BHRLX94REDGGCP35NZ.scan
+2026-12-20T04:58:37.4831760Z 
+2026-12-20T04:58:37.4832410Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/MachO-CXMYJXWLAMEEHLDAYY7DIZXAU.scan
+2026-12-20T04:58:37.4833180Z     cd /
+2026-12-20T04:58:37.4834100Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/MachO-CXMYJXWLAMEEHLDAYY7DIZXAU.scan
+2026-12-20T04:58:37.4834710Z 
+2026-12-20T04:58:37.4835410Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_object-7B8WR9RE1W3RKF1QSS3DNE6TU.scan
+2026-12-20T04:58:37.4836370Z     cd /
+2026-12-20T04:58:37.4837050Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_object-7B8WR9RE1W3RKF1QSS3DNE6TU.scan
+2026-12-20T04:58:37.4837820Z 
+2026-12-20T04:58:37.4838450Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/libkern-4NKWAW0WSW7AJN1XW0EUFPB6J.scan
+2026-12-20T04:58:37.4839300Z     cd /
+2026-12-20T04:58:37.4840020Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/libkern-4NKWAW0WSW7AJN1XW0EUFPB6J.scan
+2026-12-20T04:58:37.4840710Z 
+2026-12-20T04:58:37.4841190Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_workgroup-B5D7FCP5CL8EN3NX8B5CN4EAB.scan
+2026-12-20T04:58:37.4842050Z     cd /
+2026-12-20T04:58:37.4842890Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_workgroup-B5D7FCP5CL8EN3NX8B5CN4EAB.scan
+2026-12-20T04:58:37.4843540Z 
+2026-12-20T04:58:37.4844130Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Dispatch-5KMOYSD7Y2BRLCN58E1LSLJON.scan
+2026-12-20T04:58:37.4845210Z     cd /
+2026-12-20T04:58:37.4846120Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Dispatch-5KMOYSD7Y2BRLCN58E1LSLJON.scan
+2026-12-20T04:58:37.4846910Z 
+2026-12-20T04:58:37.4847480Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/XPC-2LQ6P2ODHKDBYBHEFMO9H395Y.scan
+2026-12-20T04:58:37.4848680Z     cd /
+2026-12-20T04:58:37.4849610Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/XPC-2LQ6P2ODHKDBYBHEFMO9H395Y.scan
+2026-12-20T04:58:37.4850190Z 
+2026-12-20T04:58:37.4851740Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os-7F1BKDEK8FZCUNXDTZVA2AQU6.scan
+2026-12-20T04:58:37.4852450Z     cd /
+2026-12-20T04:58:37.4853420Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os-7F1BKDEK8FZCUNXDTZVA2AQU6.scan
+2026-12-20T04:58:37.4854210Z 
+2026-12-20T04:58:37.4855510Z CompileC /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_jit.o /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native/winios_jit.c normal arm64 c com.apple.compilers.llvm.clang.1_0.compiler (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:37.4862410Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:37.4862690Z     
+2026-12-20T04:58:37.4864400Z     Using response file: /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+2026-12-20T04:58:37.4870270Z     
+2026-12-20T04:58:37.4885450Z     /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x c -ivfsstatcache /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/com.apple.DeveloperTools/27.1-27A9275/Xcode/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Werror\=deprecated-objc-isa-usage -Werror\=objc-root-class -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_jit.d --serialize-diagnostics /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_jit.dia -c /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native/winios_jit.c -o /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_jit.o
+2026-12-20T04:58:37.4893330Z 
+2026-12-20T04:58:37.5003310Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdarg-DID4EE25SSW79GVMX1I73V68H.scan
+2026-12-20T04:58:37.5034480Z     cd /
+2026-12-20T04:58:37.5149690Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdarg-DID4EE25SSW79GVMX1I73V68H.scan
+2026-12-20T04:58:37.5252060Z 
+2026-12-20T04:58:37.5261880Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_float-BNH4MS99CCG2M0TEOY21WK9FH.scan
+2026-12-20T04:58:37.5349210Z     cd /
+2026-12-20T04:58:37.5353260Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_float-BNH4MS99CCG2M0TEOY21WK9FH.scan
+2026-12-20T04:58:37.5377510Z 
+2026-12-20T04:58:37.5381260Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stddef-BZBJONX47AZR4G5XCLP9BV4J3.scan
+2026-12-20T04:58:37.5411910Z     cd /
+2026-12-20T04:58:37.5416040Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stddef-BZBJONX47AZR4G5XCLP9BV4J3.scan
+2026-12-20T04:58:37.5442200Z 
+2026-12-20T04:58:37.5445850Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ptrcheck-1NH2XIJ2GPZW0ABPF2JPRPNSK.scan
+2026-12-20T04:58:37.5468330Z     cd /
+2026-12-20T04:58:37.5472240Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ptrcheck-1NH2XIJ2GPZW0ABPF2JPRPNSK.scan
+2026-12-20T04:58:37.5497050Z 
+2026-12-20T04:58:37.5501750Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_AvailabilityInternal-2DNG6Q3ZJ3HC9XDG8HNXQOMQ3.scan
+2026-12-20T04:58:37.5519030Z     cd /
+2026-12-20T04:58:37.5530260Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_AvailabilityInternal-2DNG6Q3ZJ3HC9XDG8HNXQOMQ3.scan
+2026-12-20T04:58:37.5632840Z 
+2026-12-20T04:58:37.5684090Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdbool-DVM213WOHDA7YTMMF9IHP882W.scan
+2026-12-20T04:58:37.5688440Z     cd /
+2026-12-20T04:58:37.5705800Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdbool-DVM213WOHDA7YTMMF9IHP882W.scan
+2026-12-20T04:58:37.5706420Z 
+2026-12-20T04:58:37.5707090Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ptrauth-9KJ4S8OS5R9XBZCF8C1EP5N64.scan
+2026-12-20T04:58:37.5708480Z     cd /
+2026-12-20T04:58:37.5709110Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ptrauth-9KJ4S8OS5R9XBZCF8C1EP5N64.scan
+2026-12-20T04:58:37.5709690Z 
+2026-12-20T04:58:37.5710150Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation1-3JVE3WBZJAXXQ50CKYV92YH7H.scan
+2026-12-20T04:58:37.5711100Z     cd /
+2026-12-20T04:58:37.5716860Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation1-3JVE3WBZJAXXQ50CKYV92YH7H.scan
+2026-12-20T04:58:37.5721690Z 
+2026-12-20T04:58:37.5725420Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation2-WSGO3IQMWA0WKXNKILS6IUPV.scan
+2026-12-20T04:58:37.5727000Z     cd /
+2026-12-20T04:58:37.5727730Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation2-WSGO3IQMWA0WKXNKILS6IUPV.scan
+2026-12-20T04:58:37.5905930Z 
+2026-12-20T04:58:37.5910980Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_limits-BZXW1PXESVTCA34FPT2FTS17N.scan
+2026-12-20T04:58:37.5912270Z     cd /
+2026-12-20T04:58:37.5933660Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_limits-BZXW1PXESVTCA34FPT2FTS17N.scan
+2026-12-20T04:58:37.5938180Z 
+2026-12-20T04:58:37.5962130Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_tgmath-8CKH1JBI9D7XMYAPO13HI549A.scan
+2026-12-20T04:58:37.5966470Z     cd /
+2026-12-20T04:58:37.5993290Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_tgmath-8CKH1JBI9D7XMYAPO13HI549A.scan
+2026-12-20T04:58:37.6122500Z 
+2026-12-20T04:58:37.6244620Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdint-CSN5UBSCK19MO98TWIEOXD6LE.scan
+2026-12-20T04:58:37.6250210Z     cd /
+2026-12-20T04:58:37.6268630Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdint-CSN5UBSCK19MO98TWIEOXD6LE.scan
+2026-12-20T04:58:37.6295600Z 
+2026-12-20T04:58:37.6299620Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_intrinsics-29GIEPSCT81T9YQD28TQADQSQ.scan
+2026-12-20T04:58:37.6325950Z     cd /
+2026-12-20T04:58:37.6329880Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_intrinsics-29GIEPSCT81T9YQD28TQADQSQ.scan
+2026-12-20T04:58:37.7198640Z 
+2026-12-20T04:58:37.7211640Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdatomic-BUHWTGUZCD5PW1N9YASHQ0TR3.scan
+2026-12-20T04:58:37.7212450Z     cd /
+2026-12-20T04:58:37.7213020Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_stdatomic-BUHWTGUZCD5PW1N9YASHQ0TR3.scan
+2026-12-20T04:58:37.7213590Z 
+2026-12-20T04:58:37.7214040Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation3-53JZ57OCM0Z7LB4K796W37K5D.scan
+2026-12-20T04:58:37.7214610Z     cd /
+2026-12-20T04:58:37.7215170Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_DarwinFoundation3-53JZ57OCM0Z7LB4K796W37K5D.scan
+2026-12-20T04:58:37.7215730Z 
+2026-12-20T04:58:37.7216180Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_inttypes-2ACAPBE5DQ0BQEA9OFJK51OO0.scan
+2026-12-20T04:58:37.7216740Z     cd /
+2026-12-20T04:58:37.7217280Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_Builtin_inttypes-2ACAPBE5DQ0BQEA9OFJK51OO0.scan
+2026-12-20T04:58:37.7217940Z 
+2026-12-20T04:58:37.7218360Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Darwin-6XZBT6VQ071HNJTUQK57X7P8U.scan
+2026-12-20T04:58:37.7218990Z     cd /
+2026-12-20T04:58:37.7219570Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Darwin-6XZBT6VQ071HNJTUQK57X7P8U.scan
+2026-12-20T04:58:37.7860700Z 
+2026-12-20T04:58:37.7864620Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/simd-E8VENT3H42SRF3U2OE6KLA4DI.scan
+2026-12-20T04:58:37.7978460Z     cd /
+2026-12-20T04:58:37.8086320Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/simd-E8VENT3H42SRF3U2OE6KLA4DI.scan
+2026-12-20T04:58:37.9476070Z 
+2026-12-20T04:58:37.9544580Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ObjectiveC-978VC641IVEPLMA1VUKCCBHD5.scan
+2026-12-20T04:58:37.9671260Z     cd /
+2026-12-20T04:58:37.9717930Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ObjectiveC-978VC641IVEPLMA1VUKCCBHD5.scan
+2026-12-20T04:58:37.9853870Z 
+2026-12-20T04:58:37.9876830Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/MachO-CYLSNVBWXORVWDPAJ1LLMB487.scan
+2026-12-20T04:58:37.9877460Z     cd /
+2026-12-20T04:58:37.9878130Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/MachO-CYLSNVBWXORVWDPAJ1LLMB487.scan
+2026-12-20T04:58:37.9879090Z 
+2026-12-20T04:58:37.9879730Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_object-AZ9IIFP7M15FVW9FHLOPIXTJ8.scan
+2026-12-20T04:58:37.9880390Z     cd /
+2026-12-20T04:58:37.9881100Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_object-AZ9IIFP7M15FVW9FHLOPIXTJ8.scan
+2026-12-20T04:58:37.9881630Z 
+2026-12-20T04:58:37.9882220Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_workgroup-OJU9JN2L35LXFD6H6L5U632K.scan
+2026-12-20T04:58:37.9882970Z     cd /
+2026-12-20T04:58:37.9883500Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os_workgroup-OJU9JN2L35LXFD6H6L5U632K.scan
+2026-12-20T04:58:37.9884100Z 
+2026-12-20T04:58:37.9886220Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Dispatch-3H708X070G2OVKDU9XZOVBOUX.scan
+2026-12-20T04:58:37.9900010Z     cd /
+2026-12-20T04:58:37.9900730Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Dispatch-3H708X070G2OVKDU9XZOVBOUX.scan
+2026-12-20T04:58:37.9901400Z 
+2026-12-20T04:58:37.9901820Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/XPC-ARSNWH5E6084E5XY1V0UVGUYL.scan
+2026-12-20T04:58:37.9902380Z     cd /
+2026-12-20T04:58:37.9902920Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/XPC-ARSNWH5E6084E5XY1V0UVGUYL.scan
+2026-12-20T04:58:37.9903510Z 
+2026-12-20T04:58:37.9903970Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreFoundation-ENXSGV8Y5MO4OMFYH1BICQY8U.scan
+2026-12-20T04:58:37.9919170Z     cd /
+2026-12-20T04:58:37.9919900Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreFoundation-ENXSGV8Y5MO4OMFYH1BICQY8U.scan
+2026-12-20T04:58:37.9920490Z 
+2026-12-20T04:58:37.9920910Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/dnssd-BBOWIO4737F7LOD48RI7AQEHD.scan
+2026-12-20T04:58:37.9921450Z     cd /
+2026-12-20T04:58:37.9921960Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/dnssd-BBOWIO4737F7LOD48RI7AQEHD.scan
+2026-12-20T04:58:37.9922470Z 
+2026-12-20T04:58:37.9922870Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os-8EV5921J8U5O60HKZUKFG9JEQ.scan
+2026-12-20T04:58:37.9923680Z     cd /
+2026-12-20T04:58:37.9924180Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/os-8EV5921J8U5O60HKZUKFG9JEQ.scan
+2026-12-20T04:58:37.9924880Z 
+2026-12-20T04:58:37.9925360Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CFNetwork-95OKN1GRL4FSDK4D1IYDP7NW9.scan
+2026-12-20T04:58:37.9926890Z     cd /
+2026-12-20T04:58:37.9927550Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CFNetwork-95OKN1GRL4FSDK4D1IYDP7NW9.scan
+2026-12-20T04:58:37.9928110Z 
+2026-12-20T04:58:37.9928550Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreAudioTypes-9AULY3C43TVT5L73TY7ZQJJCV.scan
+2026-12-20T04:58:37.9929130Z     cd /
+2026-12-20T04:58:37.9929770Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreAudioTypes-9AULY3C43TVT5L73TY7ZQJJCV.scan
+2026-12-20T04:58:37.9930450Z 
+2026-12-20T04:58:37.9930910Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreGraphics-3XFYV0I66MM6JNAKMK00TXMRR.scan
+2026-12-20T04:58:37.9931570Z     cd /
+2026-12-20T04:58:37.9932520Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreGraphics-3XFYV0I66MM6JNAKMK00TXMRR.scan
+2026-12-20T04:58:37.9970730Z 
+2026-12-20T04:58:37.9975970Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Security-8Z0HI6DTJB5CYCWJL8VUUYSTV.scan
+2026-12-20T04:58:37.9977790Z     cd /
+2026-12-20T04:58:37.9978390Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Security-8Z0HI6DTJB5CYCWJL8VUUYSTV.scan
+2026-12-20T04:58:37.9979470Z 
+2026-12-20T04:58:38.0022680Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreAudio-AIAOWO8FCKE505UC9EIABJEFD.scan
+2026-12-20T04:58:38.0123890Z     cd /
+2026-12-20T04:58:38.0225330Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreAudio-AIAOWO8FCKE505UC9EIABJEFD.scan
+2026-12-20T04:58:38.0291290Z 
+2026-12-20T04:58:38.0291980Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Foundation-4SBNLVS2VIO4LQEGEHRNLILEN.scan
+2026-12-20T04:58:38.0292590Z     cd /
+2026-12-20T04:58:38.0293150Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Foundation-4SBNLVS2VIO4LQEGEHRNLILEN.scan
+2026-12-20T04:58:38.1211110Z 
+2026-12-20T04:58:38.1211670Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreText-2AXNQI472NNA6MHO4J8WENTG1.scan
+2026-12-20T04:58:38.1212200Z     cd /
+2026-12-20T04:58:38.1212690Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreText-2AXNQI472NNA6MHO4J8WENTG1.scan
+2026-12-20T04:58:38.1213180Z 
+2026-12-20T04:58:38.1213570Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ImageIO-B2F8OT0TYNUK4V6HMP75S7MXM.scan
+2026-12-20T04:58:38.1214070Z     cd /
+2026-12-20T04:58:38.1214560Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/ImageIO-B2F8OT0TYNUK4V6HMP75S7MXM.scan
+2026-12-20T04:58:38.1215040Z 
+2026-12-20T04:58:38.1227900Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_LocationEssentials-4D5HZZLLAXRQ6PYZU3BYZISST.scan
+2026-12-20T04:58:38.1228720Z     cd /
+2026-12-20T04:58:38.1229740Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/_LocationEssentials-4D5HZZLLAXRQ6PYZU3BYZISST.scan
+2026-12-20T04:58:38.1429210Z 
+2026-12-20T04:58:38.1431790Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UserNotifications-1XZ0Z0HNI2JNJ54LHFTXYT4MA.scan
+2026-12-20T04:58:38.1432450Z     cd /
+2026-12-20T04:58:38.1433030Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UserNotifications-1XZ0Z0HNI2JNJ54LHFTXYT4MA.scan
+2026-12-20T04:58:38.1498000Z 
+2026-12-20T04:58:38.1604880Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Symbols-78J34PWLNE2B8MOREAE8IF78F.scan
+2026-12-20T04:58:38.1725460Z     cd /
+2026-12-20T04:58:38.1826890Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Symbols-78J34PWLNE2B8MOREAE8IF78F.scan
+2026-12-20T04:58:38.1928070Z 
+2026-12-20T04:58:38.2006510Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UniformTypeIdentifiers-4I0H9Q8SKV6APIJYFY795NO5U.scan
+2026-12-20T04:58:38.2121480Z     cd /
+2026-12-20T04:58:38.2169530Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UniformTypeIdentifiers-4I0H9Q8SKV6APIJYFY795NO5U.scan
+2026-12-20T04:58:38.2270640Z 
+2026-12-20T04:58:38.2383830Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreMIDI-5WHHPT042KU7R31JY5TH2K9CQ.scan
+2026-12-20T04:58:38.2418630Z     cd /
+2026-12-20T04:58:38.2419850Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreMIDI-5WHHPT042KU7R31JY5TH2K9CQ.scan
+2026-12-20T04:58:38.2448780Z 
+2026-12-20T04:58:38.2465440Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UIUtilities-CHS6U1HLXHQ8LNK3KACPNYPZQ.scan
+2026-12-20T04:58:38.2502320Z     cd /
+2026-12-20T04:58:38.2612340Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UIUtilities-CHS6U1HLXHQ8LNK3KACPNYPZQ.scan
+2026-12-20T04:58:38.2621210Z 
+2026-12-20T04:58:38.2646970Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreLocation-5SXTY2YHH0JJN70BGPGTCG7PV.scan
+2026-12-20T04:58:38.2647680Z     cd /
+2026-12-20T04:58:38.2648250Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreLocation-5SXTY2YHH0JJN70BGPGTCG7PV.scan
+2026-12-20T04:58:38.2648810Z 
+2026-12-20T04:58:38.2649230Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Network-BEAW4MZZJPR56Z4M8O16PXRCX.scan
+2026-12-20T04:58:38.2649780Z     cd /
+2026-12-20T04:58:38.2650310Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Network-BEAW4MZZJPR56Z4M8O16PXRCX.scan
+2026-12-20T04:58:38.2650840Z 
+2026-12-20T04:58:38.2651280Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/FileProvider-77UTLPVHRR9RBMZSJ25OKAKDN.scan
+2026-12-20T04:58:38.2651850Z     cd /
+2026-12-20T04:58:38.2652380Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/FileProvider-77UTLPVHRR9RBMZSJ25OKAKDN.scan
+2026-12-20T04:58:38.2652930Z 
+2026-12-20T04:58:38.2653360Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AudioToolbox-7SJF99DC9LUYK62KE51K2BQCI.scan
+2026-12-20T04:58:38.2653920Z     cd /
+2026-12-20T04:58:38.2654440Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AudioToolbox-7SJF99DC9LUYK62KE51K2BQCI.scan
+2026-12-20T04:58:38.2655040Z 
+2026-12-20T04:58:38.2655470Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreMotion-1NGS7FPPO3NFYFY1GWT7PHLC6.scan
+2026-12-20T04:58:38.2656020Z     cd /
+2026-12-20T04:58:38.2656550Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreMotion-1NGS7FPPO3NFYFY1GWT7PHLC6.scan
+2026-12-20T04:58:38.2657090Z 
+2026-12-20T04:58:38.2657510Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/IOSurface-3TLLQC3AXN43GDNI1SZ8KN7YW.scan
+2026-12-20T04:58:38.2658060Z     cd /
+2026-12-20T04:58:38.2658570Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/IOSurface-3TLLQC3AXN43GDNI1SZ8KN7YW.scan
+2026-12-20T04:58:38.2659100Z 
+2026-12-20T04:58:38.2659520Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AVRouting-6KZBRPS5ZD9OQNQ4CD62GK87O.scan
+2026-12-20T04:58:38.2660070Z     cd /
+2026-12-20T04:58:38.2660590Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AVRouting-6KZBRPS5ZD9OQNQ4CD62GK87O.scan
+2026-12-20T04:58:38.2661110Z 
+2026-12-20T04:58:38.2661520Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Metal-736MLBLIT4G4STESHDUMQQ3P.scan
+2026-12-20T04:58:38.2662050Z     cd /
+2026-12-20T04:58:38.2662990Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/Metal-736MLBLIT4G4STESHDUMQQ3P.scan
+2026-12-20T04:58:38.3200010Z 
+2026-12-20T04:58:38.3202120Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/OpenGLES-UUY5IPEOLXMDKXLD41B2KM45.scan
+2026-12-20T04:58:38.3202730Z     cd /
+2026-12-20T04:58:38.3203270Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/OpenGLES-UUY5IPEOLXMDKXLD41B2KM45.scan
+2026-12-20T04:58:38.3203810Z 
+2026-12-20T04:58:38.3210090Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreVideo-2CXR8UKWPTAIB0ZV070M2I934.scan
+2026-12-20T04:58:38.3210940Z     cd /
+2026-12-20T04:58:38.3211750Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreVideo-2CXR8UKWPTAIB0ZV070M2I934.scan
+2026-12-20T04:58:38.3515380Z 
+2026-12-20T04:58:38.3517900Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/QuartzCore-EIHSZBEBGC9061ZSX6N2PVV2Z.scan
+2026-12-20T04:58:38.3518730Z     cd /
+2026-12-20T04:58:38.3519350Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/QuartzCore-EIHSZBEBGC9061ZSX6N2PVV2Z.scan
+2026-12-20T04:58:38.3925750Z 
+2026-12-20T04:58:38.3955080Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreImage-3AGIMESBPS8OJBLBPB6QAYPK3.scan
+2026-12-20T04:58:38.3955730Z     cd /
+2026-12-20T04:58:38.3956280Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreImage-3AGIMESBPS8OJBLBPB6QAYPK3.scan
+2026-12-20T04:58:38.3986660Z 
+2026-12-20T04:58:38.3988780Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreMedia-5D7BK36IW3LXOKIAM1D8LGH5D.scan
+2026-12-20T04:58:38.3989400Z     cd /
+2026-12-20T04:58:38.3989940Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/CoreMedia-5D7BK36IW3LXOKIAM1D8LGH5D.scan
+2026-12-20T04:58:38.4026060Z 
+2026-12-20T04:58:38.4029750Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UIKit-DXF8PTDGLMWLWV4GBNH38ZN6P.scan
+2026-12-20T04:58:38.4030790Z     cd /
+2026-12-20T04:58:38.4132090Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/UIKit-DXF8PTDGLMWLWV4GBNH38ZN6P.scan
+2026-12-20T04:58:38.6898130Z 
+2026-12-20T04:58:38.6898790Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/MediaToolbox-692SCSVJ2MIGY7NZLSXD81AJM.scan
+2026-12-20T04:58:38.6899380Z     cd /
+2026-12-20T04:58:38.6899880Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/MediaToolbox-692SCSVJ2MIGY7NZLSXD81AJM.scan
+2026-12-20T04:58:38.6900390Z 
+2026-12-20T04:58:38.6900770Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AVFAudio-A47SQ46ILJOZZ8HMPX9C3V828.scan
+2026-12-20T04:58:38.6901270Z     cd /
+2026-12-20T04:58:38.6901740Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AVFAudio-A47SQ46ILJOZZ8HMPX9C3V828.scan
+2026-12-20T04:58:38.6902230Z 
+2026-12-20T04:58:38.6902620Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/VideoToolbox-2G9PP4QV4Q143XOLNPVE6SHCC.scan
+2026-12-20T04:58:38.6903130Z     cd /
+2026-12-20T04:58:38.6903610Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/VideoToolbox-2G9PP4QV4Q143XOLNPVE6SHCC.scan
+2026-12-20T04:58:38.6904110Z 
+2026-12-20T04:58:38.6904770Z PrecompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AVFoundation-66768ADWTDYAX11DOGZ9P9RR1.scan
+2026-12-20T04:58:38.6905290Z     cd /
+2026-12-20T04:58:38.6905770Z     builtin-precompileModule /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules/AVFoundation-66768ADWTDYAX11DOGZ9P9RR1.scan
+2026-12-20T04:58:38.6906250Z 
+2026-12-20T04:58:38.6947420Z CompileC /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_bridge.o /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native/winios_bridge.m normal arm64 objective-c com.apple.compilers.llvm.clang.1_0.compiler (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:38.6948610Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:38.6949020Z     
+2026-12-20T04:58:38.6949620Z     Using response file: /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+2026-12-20T04:58:38.6950260Z     
+2026-12-20T04:58:38.6958740Z     /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -x objective-c -ivfsstatcache /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/com.apple.DeveloperTools/27.1-27A9275/Xcode/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache -target arm64-apple-ios16.0 -fmessage-length\=0 -fdiagnostics-show-note-include-stack -fmacro-backtrace-limit\=0 -fno-color-diagnostics -fmodules-prune-interval\=86400 -fmodules-prune-after\=345600 -fbuild-session-file\=/var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/org.llvm.clang/ModuleCache.noindex/Session.modulevalidation -fmodules-validate-once-per-build-session -Wnon-modular-include-in-framework-module -Werror\=non-modular-include-in-framework-module -Wno-trigraphs -Wno-missing-field-initializers -Wno-missing-prototypes -Werror\=return-type -Wdocumentation -Wunreachable-code -Wquoted-include-in-framework-header -Wno-implicit-atomic-properties -Werror\=deprecated-objc-isa-usage -Wno-objc-interface-ivars -Werror\=objc-root-class -Wno-arc-repeated-use-of-weak -Wimplicit-retain-self -Wduplicate-method-match -Wno-missing-braces -Wparentheses -Wswitch -Wunused-function -Wno-unused-label -Wno-unused-parameter -Wunused-variable -Wunused-value -Wempty-body -Wuninitialized -Wconditional-uninitialized -Wno-unknown-pragmas -Wno-shadow -Wno-four-char-constants -Wno-conversion -Wconstant-conversion -Wint-conversion -Wbool-conversion -Wenum-conversion -Wno-float-conversion -Wnon-literal-null-conversion -Wobjc-literal-conversion -Wshorten-64-to-32 -Wpointer-sign -Wno-newline-eof -Wno-selector -Wno-strict-selector-match -Wundeclared-selector -Wdeprecated-implementations -Wno-implicit-fallthrough -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fstrict-aliasing -Wprotocol -Wdeprecated-declarations -Wno-sign-conversion -Winfinite-recursion -Wcomma -Wblock-capture-autoreleasing -Wstrict-prototypes -Wno-semicolon-before-method-body -Wunguarded-availability @/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp -MMD -MT dependencies -MF /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_bridge.d --serialize-diagnostics /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_bridge.dia -c /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native/winios_bridge.m -o /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/winios_bridge.o
+2026-12-20T04:58:38.7616650Z /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native/w
