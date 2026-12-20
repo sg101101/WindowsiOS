@@ -52,7 +52,9 @@ env:
   APPLY_V25_SHA256: 'c0d238ff4feba508fc27178f0ab53ab241e06a15e03fb20490ebd10e10a26c80'
   APPLY_V26_URL: 'https://aka.doubaocdn.com/s/Q7Ltc7uSAy'
   APPLY_V26_SHA256: '33bc6ad01945a6b1865ec7d9bd497e6873dd63927b1d49aaccd448579764aaa9'
-  APP_VERSION: '25'
+  APPLY_V27_URL: 'https://aka.doubaocdn.com/s/BxZD4b0aNx'
+  APPLY_V27_SHA256: '2e430b90062a774227e0a25f28b58951b09a72c654ee64c3579b166889b7f211'
+  APP_VERSION: '26'
 
 jobs:
   build:
@@ -133,10 +135,13 @@ jobs:
           curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v26.py "$APPLY_V26_URL"
           echo "$APPLY_V26_SHA256  /tmp/apply_v26.py" | shasum -a 256 -c -
           python3 /tmp/apply_v26.py "$PWD"
-          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 + v18 + v19 + v20 + v21 + v22 + v23 + v24 + v25 ---'
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v27.py "$APPLY_V27_URL"
+          echo "$APPLY_V27_SHA256  /tmp/apply_v27.py" | shasum -a 256 -c -
+          python3 /tmp/apply_v27.py "$PWD"
+          echo '--- changed after patches ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics + v13 (SG icon, Windows 11 only, no VM wording, one-shot boot fix) + v14 (disk grow pending path fix + auto UAC yes + self update via TrollStore root helper + auto JIT + remote update push) + v15 (entitlements via project.yml + Windows11SG rename + TrollStore JIT button + internal pairing-file JIT) + v16 (trollstorehelper discovery diag across 4 roots + LaunchServices lookup + self-test hook + longer error text) + v17 (unsandbox: platform-application + container-required=false; helper probe accepts stat-only; sandboxprobe selftest; usbmuxd per-transport errno diag) + v18 (unsandboxed app resolves its real data container Documents via container-manager metadata plist; bridge + Swift keep machines/pairing/update files in <container>/Documents; selftest logs docs=) + v19 (pin TMPDIR/HOME to the data container while unsandboxed so virtio_gpu3d shm dir, guest RAM backing and share socket are writable again; boot_status + selftest tmp diagnostics; fb_metal init logs; LAN log mirror on 0.0.0.0:18124) + v20 (black-screen root cause: MTLCreateSystemDefaultDevice() returns nil in the unsandboxed app -> EGL 3D off + fb_metal presenter dead; fb_metal now has a software presenter: display link starts for any layer, plain CALayer sublayer shows CGImage frames copied from hv_fb_display_get_frame with the cursor blended, <=40 fps, frames_presented counted; winios_log_gpu_caps logs metal diagnostics when the device is nil: uid/env/confstr dirs/MTLCopyAllDevices/IOAccelerator+AGXAccelerator IOServiceOpen) + v21 (softCfg recursive-lock fix; JIT status wording; touch coalescing) + v22 (VD22 entitlements: no-container + storage-exempt.heritable + iokit-user-client-class -> plain-launch JIT + Metal 3D + 12 GiB) + v23 (input queue/latency counters + present_fps/present_target_fps/defaults in boot_status, WINIOS_BENCH_SECS scripted pointer bench, WINIOS_JIT_MB override, default presenter fps 120) + v24 (default JIT cache 768 MiB: measured 7 full flushes in first 46 s of boot at 256 vs 1 at 768, desktop ~15 s sooner, 57 fps steady with 120 Hz pointer stream; 256 MB still selectable) + v25 (log HTTP control channel: PUT/POST/DELETE on 18123/18124, one detached thread + 20 s timeout per connection; Shared/uac.hold Alt+Y auto-confirm)'
+          git commit -qm 'AppleVM 3D stack + iPadOS 16.6.1/TrollStore adaptation + features v13..v24 + v25 log control channel + v26 EDID 120Hz modes + v27 EDID product 0x02/serial + default HV_DISPLAY_HZ=screen max fps'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
