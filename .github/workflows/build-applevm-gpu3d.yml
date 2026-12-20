@@ -24,7 +24,7 @@ env:
   APPLEVM_ZIP: 'https://codeload.github.com/zktfjcksxk-spec/AppleVM/zip/refs/heads/main'
   APPLEVM_IPA: 'https://github.com/zktfjcksxk-spec/AppleVM/releases/download/v1.0/AppleVM-unsigned.ipa'
   ADAPT_URL: 'https://aka.doubaocdn.com/s/tmDVjMXx8a'
-  FEATURES_URL: 'https://aka.doubaocdn.com/s/V2jyd3avaX'
+  FEATURES_URL: 'https://aka.doubaocdn.com/s/ydwBiK99xp'
 
 jobs:
   build:
