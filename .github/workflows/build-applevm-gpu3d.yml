@@ -36,7 +36,9 @@ env:
   APPLY_V17_SHA256: '88b94d513692f24458c37f5b23f999c164cecb5332cc8256371d62642a01357b'
   APPLY_V18_URL: 'https://aka.doubaocdn.com/s/UHEtN4jgRa'
   APPLY_V18_SHA256: 'ae0ae653040f88edc1ef030f011c89d721bfbc21631bd0d121c4930d384a834b'
-  APP_VERSION: '18'
+  APPLY_V19_URL: 'https://aka.doubaocdn.com/s/gj83vQ9xoe'
+  APPLY_V19_SHA256: '386c1fcc8b57b3f09568d6fcc3731d38092fe5101050205847936fffc1c58b99'
+  APP_VERSION: '19'
 
 jobs:
   build:
@@ -93,10 +95,13 @@ jobs:
           curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v18.py "$APPLY_V18_URL"
           echo "$APPLY_V18_SHA256  /tmp/apply_v18.py" | shasum -a 256 -c -
           python3 /tmp/apply_v18.py "$PWD"
-          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 ---'
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v19.py "$APPLY_V19_URL"
+          echo "$APPLY_V19_SHA256  /tmp/apply_v19.py" | shasum -a 256 -c -
+          python3 /tmp/apply_v19.py "$PWD"
+          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 + v18 + v19 ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics + v13 (SG icon, Windows 11 only, no VM wording, one-shot boot fix) + v14 (disk grow pending path fix + auto UAC yes + self update via TrollStore root helper + auto JIT + remote update push) + v15 (entitlements via project.yml + Windows11SG rename + TrollStore JIT button + internal pairing-file JIT) + v16 (trollstorehelper discovery diag across 4 roots + LaunchServices lookup + self-test hook + longer error text) + v17 (unsandbox: platform-application + container-required=false; helper probe accepts stat-only; sandboxprobe selftest; usbmuxd per-transport errno diag) + v18 (unsandboxed app resolves its real data container Documents via container-manager metadata plist; bridge + Swift keep machines/pairing/update files in <container>/Documents; selftest logs docs=)'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics + v13 (SG icon, Windows 11 only, no VM wording, one-shot boot fix) + v14 (disk grow pending path fix + auto UAC yes + self update via TrollStore root helper + auto JIT + remote update push) + v15 (entitlements via project.yml + Windows11SG rename + TrollStore JIT button + internal pairing-file JIT) + v16 (trollstorehelper discovery diag across 4 roots + LaunchServices lookup + self-test hook + longer error text) + v17 (unsandbox: platform-application + container-required=false; helper probe accepts stat-only; sandboxprobe selftest; usbmuxd per-transport errno diag) + v18 (unsandboxed app resolves its real data container Documents via container-manager metadata plist; bridge + Swift keep machines/pairing/update files in <container>/Documents; selftest logs docs=) + v19 (pin TMPDIR/HOME to the data container while unsandboxed so virtio_gpu3d shm dir, guest RAM backing and share socket are writable again; boot_status + selftest tmp diagnostics; fb_metal init logs; LAN log mirror on 0.0.0.0:18124)'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
