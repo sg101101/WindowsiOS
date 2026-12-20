@@ -11,23 +11,33 @@ jobs:
   dump:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch failed job log and commit it to ci_joblog.txt
+      - name: Fetch failed job log and commit it in chunks
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           RUN=50583315233
-          JOB=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs --jq '.jobs[0].id')
+          JOB=156081048470
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o /tmp/joblog.txt -w 'http=%{http_code} size=%{size_download}\n' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs"
-          wc -c -l /tmp/joblog.txt
-          B64=$(base64 -w0 /tmp/joblog.txt)
-          SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_joblog.txt --jq '.sha' 2>/dev/null)
-          if [ -n "$SHA" ]; then
-            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_joblog.txt -f message="ci joblog dump" -f content="$B64" -f sha="$SHA" -f branch=main > /dev/null
-          else
-            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_joblog.txt -f message="ci joblog dump" -f content="$B64" -f branch=main > /dev/null
-          fi
-          printf 'http ok size=%s\n' "$(wc -c < /tmp/joblog.txt)" > /tmp/ci_err.txt
-          T=$(base64 -w0 /tmp/ci_err.txt); SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt --jq '.sha' 2>/dev/null)
-          gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt -f message="ci error dump" -f content="$T" -f sha="$SHA" -f branch=main > /dev/null
-          echo done
+          python3 - <<'EOF'
+          import base64, json, os, urllib.request, urllib.error
+          tok = os.environ["GH_TOKEN"]; repo = os.environ["GITHUB_REPOSITORY"]
+          data = open('/tmp/joblog.txt', 'rb').read()
+          print('len', len(data))
+          def put(path, raw, msg):
+              body = json.dumps({"message": msg, "content": base64.b64encode(raw).decode(), "branch": "main"}).encode()
+              req = urllib.request.Request(f"https://api.github.com/repos/{repo}/contents/{path}", data=body, method="PUT", headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
+              try:
+                  r = urllib.request.urlopen(req)
+                  print(path, r.status)
+              except urllib.error.HTTPError as e:
+                  print(path, 'ERR', e.code, e.read()[:400])
+              except Exception as e:
+                  print(path, 'ERR', e)
+          parts = [data[i:i+40000] for i in range(0, len(data), 40000)]
+          print('parts', len(parts))
+          for i, p in enumerate(parts, 1):
+              put(f'ci_joblog_{i}.txt', p, 'ci joblog chunk')
+          info = f'len={len(data)} parts={len(parts)}\n'.encode()
+          put('ci_last_error.txt', info, 'ci joblog info')
+          EOF
