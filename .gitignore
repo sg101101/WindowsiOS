@@ -1,0 +1,43 @@
+# Build outputs & dependency staging
+build/
+work/
+ios/deps/
+ios/*.xcodeproj
+ios/DerivedData/
+
+# App bundles & object archives
+*.ipa
+*.tipa
+*.app
+*.xcarchive
+*.o
+*.a
+*.dSYM/
+
+# Virtual machine disk images, firmware blobs, and installer payloads
+*.img
+*.hvsparse
+*.raw
+*.qcow2
+*.vhdx
+*.vhd
+*.vmdk
+*.esd
+*.wim
+*.swm
+*.iso
+*.fd
+*.rom
+
+# Compiled Windows PE guest helpers & drivers
+*.exe
+*.dll
+*.sys
+*.pdb
+*.obj
+*.lib
+
+# Python & macOS metadata
+__pycache__/
+*.pyc
+.DS_Store
