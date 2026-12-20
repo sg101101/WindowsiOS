@@ -38,8 +38,8 @@ env:
   APPLY_V18_SHA256: 'ae0ae653040f88edc1ef030f011c89d721bfbc21631bd0d121c4930d384a834b'
   APPLY_V19_URL: 'https://aka.doubaocdn.com/s/gj83vQ9xoe'
   APPLY_V19_SHA256: '386c1fcc8b57b3f09568d6fcc3731d38092fe5101050205847936fffc1c58b99'
-  APPLY_V20_URL: 'https://aka.doubaocdn.com/s/gpWzzi4enA'
-  APPLY_V20_SHA256: '9c900a2af30d7492bafdb64beece55aa41f32f14ded2e79dbe632a9c44f914c9'
+  APPLY_V20_URL: 'https://aka.doubaocdn.com/s/PyJcpXUPpi'
+  APPLY_V20_SHA256: 'b35af67ae204985a8a13874e90d861c60c20f74417acb917211cc1f9bbe69878'
   APP_VERSION: '20'
 
 jobs:
@@ -156,7 +156,26 @@ jobs:
           (cd ios && xcodegen generate --spec project.yml)
           python3 -c "import os, plistlib; p='ios/Sources/Info.plist'; d=plistlib.load(open(p,'rb')); v=os.environ.get('APP_VERSION','1'); d['CFBundleShortVersionString']=v; d['CFBundleVersion']=v; plistlib.dump(d, open(p,'wb')); print('app version', v)"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' ios/Sources/Info.plist
-          xcodebuild -project ios/WindowsiOS.xcodeproj -target WindowsiOS -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=16.0 CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          xcodebuild -project ios/WindowsiOS.xcodeproj -target WindowsiOS -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=16.0 CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build 2>&1 | tee /tmp/xcodebuild.log
+
+      - name: Publish build error excerpt to branch ci-diag (on failure)
+        if: failure()
+        run: |
+          set +e
+          {
+            echo "=== error lines ==="
+            grep -n -E "error:|fatal error|BUILD FAILED|following build commands failed|Command .* failed|Undefined symbols|ld: " /tmp/xcodebuild.log 2>/dev/null | head -150
+            echo
+            echo "=== tail 150 ==="
+            tail -n 150 /tmp/xcodebuild.log 2>/dev/null
+          } > /tmp/ci_err.txt 2>&1
+          rm -rf /tmp/diagrepo && mkdir -p /tmp/diagrepo && cd /tmp/diagrepo
+          git init -q -b ci-diag .
+          cp /tmp/ci_err.txt ./ci_err.txt
+          git add ci_err.txt
+          git -c user.email=ci@local -c user.name=ci commit -q -m "ci error excerpt from run ${GITHUB_RUN_ID} attempt ${GITHUB_RUN_ATTEMPT}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci-diag
+          echo published-ci-diag
 
       - name: Fetch 3D frameworks (from AppleVM-unsigned.ipa) and embed into app
         working-directory: work/src
