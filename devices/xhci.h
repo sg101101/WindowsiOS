@@ -63,6 +63,10 @@ typedef struct HvXhci {
     uint8_t tab_state[6];
 
     uint64_t delivered;
+    /* v23 diagnostics: tablet queue counters + queue->guest delivery latency (us) */
+    uint64_t tab_queued, tab_coalesced, tab_delivered, kbd_delivered;
+    uint64_t tab_ts_ns[HV_XHCI_REPORTS];
+    uint64_t tab_lat_sum_us, tab_lat_max_us, tab_lat_last_us;
 } HvXhci;
 
 HvXhci *hv_xhci_create(HvMachine *m, HvPcie *bus);

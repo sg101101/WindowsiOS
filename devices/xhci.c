@@ -7,6 +7,13 @@
 
 #include "machine.h"
 
+/* v23: monotonic ns for input latency diagnostics */
+static uint64_t hv_xhci_now_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ull + (uint64_t)ts.tv_nsec;
+}
+
 /* Register layout in BAR 0 (16 KB, MSI-X at +0x3000 / +0x3800). */
 #define CAPLENGTH 0x40
 #define OP 0x40          /* operational registers */
@@ -337,6 +344,14 @@ static int control(HvXhci *x, HvXhciSlot *sl, const uint8_t setup[8], uint8_t *o
     return len;
 }
 
+/* A halted endpoint's context names the TRB it stopped at, as hardware does: Linux reads it back to
+   find the stalled TD and move the ring past it (Set TR Dequeue). Left stale, the next transfer
+   on the endpoint never ran (USB devices failed to enumerate under Linux). */
+static void halt_deq(HvXhci *x, int slot, uint64_t trb_at, int ccs) {
+    uint64_t deq = trb_at | (uint64_t)(ccs & 1);
+    wr(x, out_ctx(x, slot) + 32ull * 1 + 8, &deq, 8);
+}
+
 static void run_ep0(HvXhci *x, int slot) {
     HvXhciSlot *sl = &x->slots[slot];
     HvXhciRing *r = &sl->ep[1];
@@ -368,6 +383,7 @@ static void run_ep0(HvXhci *x, int slot) {
             if (stalled) {
                 if (xlog()) fprintf(stderr, "xhci port %d: EP0 STALL on DATA want=%u\n", sl->port, want);
                 transfer_event(x, at, CC_STALL, want, slot, 1);
+                halt_deq(x, slot, at, r->ccs);
                 set_ep_state(x, slot, 1, 2); /* EP_STATE_HALTED */
                 sl->ep_running[1] = 0;
                 return;
@@ -402,6 +418,7 @@ static void run_ep0(HvXhci *x, int slot) {
             if (stalled) {
                 if (xlog()) fprintf(stderr, "xhci port %d: EP0 STALL on STATUS\n", sl->port);
                 transfer_event(x, at, CC_STALL, 0, slot, 1);
+                halt_deq(x, slot, at, r->ccs);
                 set_ep_state(x, slot, 1, 2); /* EP_STATE_HALTED */
                 sl->ep_running[1] = 0;
                 return;
@@ -481,6 +498,7 @@ static void run_ep_in(HvXhci *x) {
             if (!deliver_hid_in(x, slot, rep, 8)) break;
             x->rhead++;
             x->delivered++;
+            x->kbd_delivered++;
             if (xlog() && x->delivered <= 24)
                 fprintf(stderr, "xhci: delivered kbd report #%llu (%02x %02x)\n", (unsigned long long)x->delivered, rep[0], rep[2]);
         }
@@ -491,8 +509,17 @@ static void run_ep_in(HvXhci *x) {
         while (x->thead != x->ttail) {
             const uint8_t *rep = x->tab_reports[x->thead % HV_XHCI_REPORTS];
             if (!deliver_hid_in(x, slot, rep, 6)) break;
+            { /* v23: latency from queue to guest notification */
+                uint64_t tq = x->tab_ts_ns[x->thead % HV_XHCI_REPORTS];
+                uint64_t tn = hv_xhci_now_ns();
+                uint64_t lat = tn > tq ? (tn - tq) / 1000ull : 0;
+                x->tab_lat_last_us = lat;
+                x->tab_lat_sum_us += lat;
+                if (lat > x->tab_lat_max_us) x->tab_lat_max_us = lat;
+            }
             x->thead++;
             x->delivered++;
+            x->tab_delivered++;
             if (xlog() && x->delivered <= 24)
                 fprintf(stderr, "xhci: delivered tab report #%llu (btn=%02x)\n", (unsigned long long)x->delivered, rep[0]);
         }
@@ -940,13 +967,20 @@ void hv_xhci_tablet(HvXhci *x, int abs_x, int abs_y, uint8_t buttons, int8_t whe
         uint8_t *prev = x->tab_reports[(x->ttail - 1) % HV_XHCI_REPORTS];
         if (prev[0] == rep[0] && prev[5] == 0) {
             memcpy(prev, rep, 6);
+            x->tab_ts_ns[(x->ttail - 1) % HV_XHCI_REPORTS] = hv_xhci_now_ns(); /* v23 */
+            x->tab_coalesced++; /* v23 */
             pthread_mutex_unlock(&x->mu);
             hv_machine_wake(x->m);
             return;
         }
     }
-    if (x->ttail - x->thead < HV_XHCI_REPORTS)
-        memcpy(x->tab_reports[x->ttail++ % HV_XHCI_REPORTS], rep, 6);
+    if (x->ttail - x->thead < HV_XHCI_REPORTS) {
+        uint32_t idx = x->ttail % HV_XHCI_REPORTS; /* v23 */
+        memcpy(x->tab_reports[idx], rep, 6);
+        x->tab_ts_ns[idx] = hv_xhci_now_ns();
+        x->ttail++;
+        x->tab_queued++;
+    }
     pthread_mutex_unlock(&x->mu);
     hv_machine_wake(x->m);
 }

@@ -81,7 +81,14 @@ static void on_ill(int sig, siginfo_t *info, void *ctx) {
     sigaction(sig, prior, NULL);
 }
 
+/* The iOS sampling profiler (host/prof_ios.c, HV_PROF_IOS): every guest CPU thread registers itself. */
+void (*hv_prof_register)(void);
+#if TARGET_OS_IPHONE
+void hv_prof_ios_start(void);
+#endif
+
 static void prepare_cpu_thread(void) {
+    if (hv_prof_register) hv_prof_register();
     static __thread int done;
     if (done) return;
     done = 1;
@@ -135,6 +142,14 @@ int hv_winvm_display_size(uint32_t *w, uint32_t *h) {
 uint64_t hv_winvm_display_frames(void) {
     HvFbDisplay *fb = atomic_load_explicit(&display_fb, memory_order_acquire);
     return fb ? hv_fb_metal_frames(fb) : 0;
+}
+
+int hv_winvm_gpu_status(char *buf, unsigned len) {
+    return hv_virtio_gpu_describe(board.gpu, buf, len);
+}
+
+void hv_winvm_set_preferred_display(uint32_t w, uint32_t h) {
+    hv_virtio_gpu_set_preferred(board.gpu, w, h);
 }
 
 int hv_winvm_save_png(const char *path) {
@@ -260,11 +275,20 @@ static void join_secondaries(void) {
     }
 }
 
+void hv_winvm_set_paused(int paused) {
+    __atomic_store_n(&m.paused, paused ? 1 : 0, __ATOMIC_RELEASE);
+    if (paused) hv_machine_kick_all(&m);
+    else for (int i = 0; i < ncpus; i++) hv_cpu_wake(&cpus[i]);
+}
+
 void hv_winvm_flush_disks(void) {
     if (disk0.fd >= 0) hv_disk_sync(&disk0);
 }
 
 int hv_winvm_run_cpu0(void) {
+#if TARGET_OS_IPHONE
+    hv_prof_ios_start(); /* before the CPU threads start, so they all register */
+#endif
     prepare_cpu_thread();
     for (;;) {
         int r = hv_run(&cpus[0]);
@@ -299,6 +323,7 @@ int hv_winvm_run_cpu0(void) {
                 board.flash1->status = 0x80;
             }
             if (board.fb) board.fb->active = 0;
+            hv_virtio_gpu_reset(board.gpu);
             hv_winvirt_reset_cpu(&board);
             m.flush_pending = 1;
             spawn_secondaries();
@@ -347,6 +372,19 @@ void hv_winvm_power_button(void) {
     hv_winvirt_power_button(&board);
 }
 
+/* Bytes typed into the guest's serial console (Linux: its login on ttyAMA0). Waits while the
+   UART's receive FIFO is full; the guest drains it at its own pace. */
+void hv_winvm_serial_send(const char *bytes, size_t n) {
+    if (!board.uart) return;
+    for (size_t i = 0; i < n && !atomic_load_explicit(&stop_requested, memory_order_relaxed);) {
+        hv_dev_lock(&m);
+        int ok = hv_pl011_receive(board.uart, (uint8_t)bytes[i]);
+        hv_dev_unlock(&m);
+        if (ok) i++;
+        else usleep(2000);
+    }
+}
+
 void hv_winvm_key_hid(uint8_t usage, int down) {
     if (board.usb) hv_xhci_key(board.usb, usage, down);
 }
@@ -391,6 +429,34 @@ void hv_winvm_usb_stats(int *kbd_ready, int *tab_ready, uint64_t *delivered) {
     if (kbd_ready) *kbd_ready = (ks >= 1 && ks <= HV_XHCI_SLOTS && x->slots[ks].ep_running[3]) ? 1 : 0;
     if (tab_ready) *tab_ready = (ts >= 1 && ts <= HV_XHCI_SLOTS && x->slots[ts].ep_running[3]) ? 1 : 0;
     if (delivered) *delivered = x->delivered;
+    pthread_mutex_unlock(&x->mu);
+}
+
+void hv_winvm_input_stats(uint64_t *tab_queued, uint64_t *tab_coalesced, uint64_t *tab_delivered,
+                          uint64_t *kbd_delivered, uint32_t *tab_backlog,
+                          uint64_t *lat_avg_us, uint64_t *lat_max_us, uint64_t *lat_last_us) {
+    HvXhci *x = board.usb;
+    if (!x) {
+        if (tab_queued) *tab_queued = 0;
+        if (tab_coalesced) *tab_coalesced = 0;
+        if (tab_delivered) *tab_delivered = 0;
+        if (kbd_delivered) *kbd_delivered = 0;
+        if (tab_backlog) *tab_backlog = 0;
+        if (lat_avg_us) *lat_avg_us = 0;
+        if (lat_max_us) *lat_max_us = 0;
+        if (lat_last_us) *lat_last_us = 0;
+        return;
+    }
+    pthread_mutex_lock(&x->mu);
+    if (tab_queued) *tab_queued = x->tab_queued;
+    if (tab_coalesced) *tab_coalesced = x->tab_coalesced;
+    if (tab_delivered) *tab_delivered = x->tab_delivered;
+    if (kbd_delivered) *kbd_delivered = x->kbd_delivered;
+    if (tab_backlog) *tab_backlog = (uint32_t)(x->ttail - x->thead);
+    uint64_t n = x->tab_delivered;
+    if (lat_avg_us) *lat_avg_us = n ? x->tab_lat_sum_us / n : 0;
+    if (lat_max_us) *lat_max_us = x->tab_lat_max_us;
+    if (lat_last_us) *lat_last_us = x->tab_lat_last_us;
     pthread_mutex_unlock(&x->mu);
 }
 
