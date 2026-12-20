@@ -1,0 +1,230 @@
+0m
+2026-12-20T04:58:06.9335150Z [36;1mlipo -info build/ios/libwinvm.a[0m
+2026-12-20T04:58:06.9335750Z [36;1m(nm -g build/ios/libwinvm.a | grep -E 'hv_vgpu3d_create|hv_virtio_gpu_describe|hv_virtio_gpu_set_preferred' | head -5) || echo 'symbol grep: non-fatal miss'[0m
+2026-12-20T04:58:06.9382190Z shell: /bin/bash -e {0}
+2026-12-20T04:58:06.9382450Z env:
+2026-12-20T04:58:06.9382840Z   UPSTREAM_ZIP: https://codeload.github.com/ammaarreshi/WindowsiOS/zip/0071d6975287fd720b9046dfd3bd80b6f2aa765e
+2026-12-20T04:58:06.9383420Z   APPLEVM_ZIP: https://codeload.github.com/zktfjcksxk-spec/AppleVM/zip/refs/heads/main
+2026-12-20T04:58:06.9383990Z   APPLEVM_IPA: https://github.com/zktfjcksxk-spec/AppleVM/releases/download/v1.0/AppleVM-unsigned.ipa
+2026-12-20T04:58:06.9384450Z   ADAPT_URL: https://aka.doubaocdn.com/s/tmDVjMXx8a
+2026-12-20T04:58:06.9384830Z   FEATURES_URL: https://aka.doubaocdn.com/s/V2jyd3avaX
+2026-12-20T04:58:06.9385080Z ##[endgroup]
+2026-12-20T04:58:06.9952000Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/classify.c -o build/ios/core/classify.o
+2026-12-20T04:58:07.0340750Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/dispatch.c -o build/ios/core/dispatch.o
+2026-12-20T04:58:07.3552390Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/exception.c -o build/ios/core/exception.o
+2026-12-20T04:58:07.4273850Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/machine.c -o build/ios/core/machine.o
+2026-12-20T04:58:07.5564000Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/memop.c -o build/ios/core/memop.o
+2026-12-20T04:58:07.7003960Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -mgeneral-regs-only -c core/mmu.c -o build/ios/core/mmu.o
+2026-12-20T04:58:07.9260200Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/operands.c -o build/ios/core/operands.o
+2026-12-20T04:58:07.9606040Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/sysreg.c -o build/ios/core/sysreg.o
+2026-12-20T04:58:08.0615120Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c core/translate.c -o build/ios/core/translate.o
+2026-12-20T04:58:08.6497110Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/jit_region.c -o build/ios/host/jit_region.o
+2026-12-20T04:58:08.7051340Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/disk.c -o build/ios/host/disk.o
+2026-12-20T04:58:08.7491850Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/winvm.c -o build/ios/host/winvm.o
+2026-12-20T04:58:08.9038590Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/net_slirp.c -o build/ios/host/net_slirp.o
+2026-12-20T04:58:08.9992440Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/share.c -o build/ios/host/share.o
+2026-12-20T04:58:09.2549350Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/audio_mac.c -o build/ios/host/audio_mac.o
+2026-12-20T04:58:09.3795120Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/hvsparse.c -o build/ios/host/hvsparse.o
+2026-12-20T04:58:09.4323850Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c host/prof_ios.c -o build/ios/host/prof_ios.o
+2026-12-20T04:58:09.5055710Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/acpi.c -o build/ios/devices/acpi.o
+2026-12-20T04:58:09.9514180Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/fb_display.c -o build/ios/devices/fb_display.o
+2026-12-20T04:58:10.0378590Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/fdt.c -o build/ios/devices/fdt.o
+2026-12-20T04:58:10.1559540Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/fw_cfg.c -o build/ios/devices/fw_cfg.o
+2026-12-20T04:58:10.2212570Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/gicv3.c -o build/ios/devices/gicv3.o
+2026-12-20T04:58:10.3818570Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/hda.c -o build/ios/devices/hda.o
+2026-12-20T04:58:10.5397960Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/nvme.c -o build/ios/devices/nvme.o
+2026-12-20T04:58:10.6448430Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/pcie.c -o build/ios/devices/pcie.o
+2026-12-20T04:58:10.7378570Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/pflash.c -o build/ios/devices/pflash.o
+2026-12-20T04:58:10.7972240Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/pl011.c -o build/ios/devices/pl011.o
+2026-12-20T04:58:10.8435730Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/pl031.c -o build/ios/devices/pl031.o
+2026-12-20T04:58:10.8876370Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/pl061.c -o build/ios/devices/pl061.o
+2026-12-20T04:58:10.9356060Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/timer.c -o build/ios/devices/timer.o
+2026-12-20T04:58:10.9746610Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio_blk.c -o build/ios/devices/virtio_blk.o
+2026-12-20T04:58:11.0507580Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio_gpu.c -o build/ios/devices/virtio_gpu.o
+2026-12-20T04:58:11.1524080Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio_gpu3d.c -o build/ios/devices/virtio_gpu3d.o
+2026-12-20T04:58:11.3837260Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio_input.c -o build/ios/devices/virtio_input.o
+2026-12-20T04:58:11.4374680Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio_net.c -o build/ios/devices/virtio_net.o
+2026-12-20T04:58:11.4828070Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio_snd.c -o build/ios/devices/virtio_snd.o
+2026-12-20T04:58:11.5535270Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/virtio.c -o build/ios/devices/virtio.o
+2026-12-20T04:58:11.6352940Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/winvirt.c -o build/ios/devices/winvirt.o
+2026-12-20T04:58:11.7081250Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -std=c11 -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -Iios/deps/include/slirp -c devices/xhci.c -o build/ios/devices/xhci.o
+2026-12-20T04:58:11.8663350Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -c host/enter.S -o build/ios/host/enter.o
+2026-12-20T04:58:11.8998640Z xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=16.0 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -fobjc-arc -Wall -Wextra -O2 -g -Icore -Ihost -Idevices -c devices/fb_metal.m -o build/ios/devices/fb_metal.o
+2026-12-20T04:58:12.3107760Z rm -f build/ios/libwinvm.a
+2026-12-20T04:58:12.3140350Z xcrun --sdk iphoneos libtool -static -o build/ios/libwinvm.a build/ios/core/classify.o build/ios/core/dispatch.o build/ios/core/exception.o build/ios/core/machine.o build/ios/core/memop.o build/ios/core/mmu.o build/ios/core/operands.o build/ios/core/sysreg.o build/ios/core/translate.o build/ios/host/jit_region.o build/ios/host/disk.o build/ios/host/winvm.o build/ios/host/net_slirp.o build/ios/host/share.o build/ios/host/audio_mac.o build/ios/host/hvsparse.o build/ios/host/prof_ios.o build/ios/devices/acpi.o build/ios/devices/fb_display.o build/ios/devices/fdt.o build/ios/devices/fw_cfg.o build/ios/devices/gicv3.o build/ios/devices/hda.o build/ios/devices/nvme.o build/ios/devices/pcie.o build/ios/devices/pflash.o build/ios/devices/pl011.o build/ios/devices/pl031.o build/ios/devices/pl061.o build/ios/devices/timer.o build/ios/devices/virtio_blk.o build/ios/devices/virtio_gpu.o build/ios/devices/virtio_gpu3d.o build/ios/devices/virtio_input.o build/ios/devices/virtio_net.o build/ios/devices/virtio_snd.o build/ios/devices/virtio.o build/ios/devices/winvirt.o build/ios/devices/xhci.o build/ios/host/enter.o build/ios/devices/fb_metal.o
+2026-12-20T04:58:12.8500350Z -rw-r--r--  1 runner  staff   2.2M Dec 20 04:58 build/ios/libwinvm.a
+2026-12-20T04:58:13.3727110Z Non-fat file: build/ios/libwinvm.a is architecture: arm64
+2026-12-20T04:58:13.9847060Z                  U _hv_virtio_gpu_describe
+2026-12-20T04:58:13.9849380Z                  U _hv_virtio_gpu_set_preferred
+2026-12-20T04:58:13.9849800Z                  U _hv_vgpu3d_create
+2026-12-20T04:58:13.9850140Z 00000000000015c8 T _hv_virtio_gpu_describe
+2026-12-20T04:58:13.9851570Z 00000000000014cc T _hv_virtio_gpu_set_preferred
+2026-12-20T04:58:13.9889170Z ##[group]Run set -euo pipefail
+2026-12-20T04:58:13.9889500Z [36;1mset -euo pipefail[0m
+2026-12-20T04:58:13.9889780Z [36;1m(cd ios && xcodegen generate --spec project.yml)[0m
+2026-12-20T04:58:13.9890780Z [36;1mxcodebuild -project ios/WindowsiOS.xcodeproj -target WindowsiOS -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=16.0 CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build[0m
+2026-12-20T04:58:13.9930790Z shell: /bin/bash -e {0}
+2026-12-20T04:58:13.9931100Z env:
+2026-12-20T04:58:13.9931530Z   UPSTREAM_ZIP: https://codeload.github.com/ammaarreshi/WindowsiOS/zip/0071d6975287fd720b9046dfd3bd80b6f2aa765e
+2026-12-20T04:58:13.9932550Z   APPLEVM_ZIP: https://codeload.github.com/zktfjcksxk-spec/AppleVM/zip/refs/heads/main
+2026-12-20T04:58:13.9933160Z   APPLEVM_IPA: https://github.com/zktfjcksxk-spec/AppleVM/releases/download/v1.0/AppleVM-unsigned.ipa
+2026-12-20T04:58:13.9933760Z   ADAPT_URL: https://aka.doubaocdn.com/s/tmDVjMXx8a
+2026-12-20T04:58:13.9934090Z   FEATURES_URL: https://aka.doubaocdn.com/s/V2jyd3avaX
+2026-12-20T04:58:13.9934350Z ##[endgroup]
+2026-12-20T04:58:14.0688450Z ⚙️  Generating plists...
+2026-12-20T04:58:14.0710160Z ⚙️  Generating project...
+2026-12-20T04:58:14.0893820Z ⚙️  Writing project...
+2026-12-20T04:58:14.0962140Z Created project at /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:15.0489830Z Command line invocation:
+2026-12-20T04:58:15.0493600Z     /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/xcodebuild -project ios/WindowsiOS.xcodeproj -target WindowsiOS -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=16.0 CONFIGURATION_BUILD_DIR=/Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= build
+2026-12-20T04:58:15.0495010Z 
+2026-12-20T04:58:15.0495260Z Build settings from command line:
+2026-12-20T04:58:15.0495610Z     ARCHS = arm64
+2026-12-20T04:58:15.0495790Z     CODE_SIGN_IDENTITY = 
+2026-12-20T04:58:15.0496060Z     CODE_SIGNING_ALLOWED = NO
+2026-12-20T04:58:15.0496290Z     CODE_SIGNING_REQUIRED = NO
+2026-12-20T04:58:15.0496680Z     CONFIGURATION_BUILD_DIR = /Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos
+2026-12-20T04:58:15.0497100Z     IPHONEOS_DEPLOYMENT_TARGET = 16.0
+2026-12-20T04:58:15.0497330Z     ONLY_ACTIVE_ARCH = NO
+2026-12-20T04:58:15.0497510Z     SDKROOT = iphoneos27.1
+2026-12-20T04:58:15.0497620Z 
+2026-12-20T04:58:17.3295860Z note: Using codesigning identity override: 
+2026-12-20T04:58:17.8522370Z ComputePackagePrebuildTargetDependencyGraph
+2026-12-20T04:58:17.9079660Z 
+2026-12-20T04:58:17.9196120Z Prepare packages
+2026-12-20T04:58:17.9323020Z 
+2026-12-20T04:58:17.9438750Z CreateBuildRequest
+2026-12-20T04:58:17.9560170Z 
+2026-12-20T04:58:17.9672300Z SendProjectDescription
+2026-12-20T04:58:17.9784840Z 
+2026-12-20T04:58:17.9895170Z CreateBuildOperation
+2026-12-20T04:58:18.0003610Z 
+2026-12-20T04:58:18.0112380Z ComputeTargetDependencyGraph
+2026-12-20T04:58:18.0213690Z note: Building targets in dependency order
+2026-12-20T04:58:18.0314920Z note: Target dependency graph (1 target)
+2026-12-20T04:58:18.0407980Z     Target 'WindowsiOS' in project 'WindowsiOS' (no dependencies)
+2026-12-20T04:58:18.0438310Z 
+2026-12-20T04:58:18.0438810Z GatherProvisioningInputs
+2026-12-20T04:58:18.0439240Z 
+2026-12-20T04:58:18.0439430Z CreateBuildDescription
+2026-12-20T04:58:18.0439840Z 
+2026-12-20T04:58:18.0442000Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x objective-c -c /dev/null
+2026-12-20T04:58:18.0454500Z 
+2026-12-20T04:58:18.0456500Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x c -c /dev/null
+2026-12-20T04:58:18.0460880Z 
+2026-12-20T04:58:18.0462690Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x c -c /dev/null
+2026-12-20T04:58:18.0516390Z 
+2026-12-20T04:58:18.0772780Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -arch arm64 -isysroot /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -x assembler-with-cpp -c /dev/null
+2026-12-20T04:58:18.0919690Z 
+2026-12-20T04:58:18.0964610Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Assets.xcassets
+2026-12-20T04:58:19.8918400Z 
+2026-12-20T04:58:19.8921130Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+2026-12-20T04:58:19.8984100Z 
+2026-12-20T04:58:19.9002060Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+2026-12-20T04:58:21.5310320Z 
+2026-12-20T04:58:21.5394000Z ExecuteExternalTool /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+2026-12-20T04:58:21.5619590Z 
+2026-12-20T04:58:21.5805640Z Build description signature: fd719d8454401573cd118ad95cc37999
+2026-12-20T04:58:21.5820060Z Build description path: /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/XCBuildData/fd719d8454401573cd118ad95cc37999.xcbuilddata
+2026-12-20T04:58:21.6183210Z CreateBuildDirectory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/com.apple.DeveloperTools/27.1-27A9275/Xcode/CompilationCache.noindex
+2026-12-20T04:58:21.6286570Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:21.6336400Z     builtin-create-build-directory /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/com.apple.DeveloperTools/27.1-27A9275/Xcode/CompilationCache.noindex
+2026-12-20T04:58:21.6338120Z 
+2026-12-20T04:58:21.6338870Z CreateBuildDirectory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build
+2026-12-20T04:58:21.6341040Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:21.6341660Z     builtin-create-build-directory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build
+2026-12-20T04:58:21.6342060Z 
+2026-12-20T04:58:21.6343830Z ClangStatCache /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/com.apple.DeveloperTools/27.1-27A9275/Xcode/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache
+2026-12-20T04:58:21.6346160Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:21.6347720Z     /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.1.sdk -o /var/folders/5n/5t77mfb93jd7q8v9s6f0dn0m0000gn/C/com.apple.DeveloperTools/27.1-27A9275/Xcode/SDKStatCaches.noindex/iphoneos27.1-24A94232-e829b21a6f8c9b70876ba0858053c0442866d66f27be705873c55a4609c58824.sdkstatcache
+2026-12-20T04:58:23.6213930Z 
+2026-12-20T04:58:23.6215170Z CreateBuildDirectory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos
+2026-12-20T04:58:23.6221420Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:23.6222640Z     builtin-create-build-directory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos
+2026-12-20T04:58:23.6223630Z 
+2026-12-20T04:58:23.6224320Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS-bd3d23f5e3e66adbb659619ed93a5c57-VFS-iphoneos/all-product-headers.yaml
+2026-12-20T04:58:23.6225960Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:23.6227290Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS-bd3d23f5e3e66adbb659619ed93a5c57-VFS-iphoneos/all-product-headers.yaml
+2026-12-20T04:58:23.6230070Z 
+2026-12-20T04:58:23.6230390Z CreateBuildDirectory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/SwiftExplicitPrecompiledModules
+2026-12-20T04:58:23.6231460Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:23.6232560Z     builtin-create-build-directory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/SwiftExplicitPrecompiledModules
+2026-12-20T04:58:23.6233040Z 
+2026-12-20T04:58:23.6233470Z CreateBuildDirectory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/SharedPrecompiledHeaders
+2026-12-20T04:58:23.6234370Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:23.6235290Z     builtin-create-build-directory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/SharedPrecompiledHeaders
+2026-12-20T04:58:23.6235960Z 
+2026-12-20T04:58:23.6236280Z CreateBuildDirectory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules
+2026-12-20T04:58:23.6236970Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:23.6237570Z     builtin-create-build-directory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/ExplicitPrecompiledModules
+2026-12-20T04:58:23.6237950Z 
+2026-12-20T04:58:23.6238230Z CreateBuildDirectory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/EagerLinkingTBDs/Release-iphoneos
+2026-12-20T04:58:23.6238780Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/WindowsiOS.xcodeproj
+2026-12-20T04:58:23.6239640Z     builtin-create-build-directory /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/EagerLinkingTBDs/Release-iphoneos
+2026-12-20T04:58:23.6240650Z 
+2026-12-20T04:58:23.6241300Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS.hmap (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6242390Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6243190Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS.hmap
+2026-12-20T04:58:23.6243960Z 
+2026-12-20T04:58:23.6244880Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS.DependencyStaticMetadataFileList (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6245980Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6246830Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS.DependencyStaticMetadataFileList
+2026-12-20T04:58:23.6247760Z 
+2026-12-20T04:58:23.6248460Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS.DependencyMetadataFileList (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6249470Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6250420Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS.DependencyMetadataFileList
+2026-12-20T04:58:23.6251180Z 
+2026-12-20T04:58:23.6252090Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-project-headers.hmap (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6252990Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6253850Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-project-headers.hmap
+2026-12-20T04:58:23.6254490Z 
+2026-12-20T04:58:23.6255330Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-own-target-headers.hmap (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6256820Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6257610Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-own-target-headers.hmap
+2026-12-20T04:58:23.6258140Z 
+2026-12-20T04:58:23.6258710Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-generated-files.hmap (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6259720Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6260420Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-generated-files.hmap
+2026-12-20T04:58:23.6261280Z 
+2026-12-20T04:58:23.6262010Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-all-target-headers.hmap (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6262970Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6263730Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-all-target-headers.hmap
+2026-12-20T04:58:23.6264430Z 
+2026-12-20T04:58:23.6265090Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-all-non-framework-target-headers.hmap (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6266090Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6267010Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-all-non-framework-target-headers.hmap
+2026-12-20T04:58:23.6267930Z 
+2026-12-20T04:58:23.6268740Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6269930Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6270930Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/e6072d4f65d7061329687fe24e3d63a7-common-args.resp
+2026-12-20T04:58:23.6277820Z '-std=gnu11' -fobjc-arc -fobjc-weak -fmodules -gmodules -fpascal-strings -Os -fno-common '-DNS_BLOCK_ASSERTIONS=1' '-DOBJC_OLD_DISPATCH_PROTOTYPES=0' -g '-fvisibility=hidden' -iquote /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-generated-files.hmap -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-own-target-headers.hmap -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-all-target-headers.hmap -iquote /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-project-headers.hmap -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos/include -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/core -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/host -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/devices -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/deps/include -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/DerivedSources-normal/arm64 -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/DerivedSources/arm64 -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/DerivedSources -F/Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos
+2026-12-20T04:58:23.6283950Z 
+2026-12-20T04:58:23.6284860Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS_const_extract_protocols.json (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6285880Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6286950Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS_const_extract_protocols.json
+2026-12-20T04:58:23.6287580Z 
+2026-12-20T04:58:23.6288260Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS.SwiftFileList (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6289280Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6289990Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS.SwiftFileList
+2026-12-20T04:58:23.6290780Z 
+2026-12-20T04:58:23.6291520Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS.SwiftConstValuesFileList (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6292490Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6293330Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS.SwiftConstValuesFileList
+2026-12-20T04:58:23.6294040Z 
+2026-12-20T04:58:23.6294810Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS.LinkFileList (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6295760Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6296720Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS.LinkFileList
+2026-12-20T04:58:23.6297280Z 
+2026-12-20T04:58:23.6297960Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS-OutputFileMap.json (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6298830Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6299640Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/WindowsiOS-OutputFileMap.json
+2026-12-20T04:58:23.6300180Z 
+2026-12-20T04:58:23.6301420Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6302710Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6303520Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/7187679823f38a2a940e0043cdf9d637-common-args.resp
+2026-12-20T04:58:23.6311140Z '-std=gnu11' -fmodules -gmodules -fpascal-strings -Os -fno-common -g '-fvisibility=hidden' -iquote /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-generated-files.hmap -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-own-target-headers.hmap -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-all-target-headers.hmap -iquote /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/WindowsiOS-project-headers.hmap -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos/include -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/core -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/host -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/devices -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/deps/include -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/Sources/Native -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/DerivedSources-normal/arm64 -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/DerivedSources/arm64 -I/Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/DerivedSources -F/Users/runner/work/WindowsiOS/WindowsiOS/work/src/build/Release-iphoneos
+2026-12-20T04:58:23.6317080Z 
+2026-12-20T04:58:23.6317860Z WriteAuxiliaryFile /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/533656923a283fa776881f304837ed9e-common-args.resp (in target 'WindowsiOS' from project 'WindowsiOS')
+2026-12-20T04:58:23.6318960Z     cd /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios
+2026-12-20T04:58:23.6319800Z     write-file /Users/runner/work/WindowsiOS/WindowsiOS/work/src/ios/build/WindowsiOS.build/Release-iphoneos/WindowsiOS.build/Objects-normal/arm64/533656923a283fa776881f304837ed9e-common-args.resp
+2026-12-20T04:58:23.6326030Z -gmodules -fpascal-strings -Os -fno
