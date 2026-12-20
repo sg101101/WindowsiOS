@@ -20,24 +20,24 @@ jobs:
           JOB=156081048470
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o /tmp/joblog.txt -w 'http=%{http_code} size=%{size_download}\n' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs"
           python3 - <<'EOF'
-          import base64, json, os, urllib.request, urllib.error
+          import base64, json, os, sys, urllib.request, urllib.error
           tok = os.environ["GH_TOKEN"]; repo = os.environ["GITHUB_REPOSITORY"]
           data = open('/tmp/joblog.txt', 'rb').read()
-          print('len', len(data))
+          log = ['len=%d' % len(data)]
           def put(path, raw, msg):
               body = json.dumps({"message": msg, "content": base64.b64encode(raw).decode(), "branch": "main"}).encode()
               req = urllib.request.Request(f"https://api.github.com/repos/{repo}/contents/{path}", data=body, method="PUT", headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
               try:
                   r = urllib.request.urlopen(req)
-                  print(path, r.status)
+                  log.append(f'{path} {r.status}')
               except urllib.error.HTTPError as e:
-                  print(path, 'ERR', e.code, e.read()[:400])
+                  log.append(f'{path} ERR {e.code} ' + e.read()[:300].decode('utf-8', 'replace'))
               except Exception as e:
-                  print(path, 'ERR', e)
+                  log.append(f'{path} ERR {e}')
           parts = [data[i:i+40000] for i in range(0, len(data), 40000)]
-          print('parts', len(parts))
+          log.append('parts=%d' % len(parts))
           for i, p in enumerate(parts, 1):
               put(f'ci_joblog_{i}.txt', p, 'ci joblog chunk')
-          info = f'len={len(data)} parts={len(parts)}\n'.encode()
-          put('ci_last_error.txt', info, 'ci joblog info')
+          put('ci_last_error.txt', ('\n'.join(log) + '\n').encode(), 'ci joblog info')
+          sys.stdout.write('\n'.join(log))
           EOF
