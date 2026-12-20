@@ -42,6 +42,8 @@ env:
   APPLY_V20_SHA256: 'b35af67ae204985a8a13874e90d861c60c20f74417acb917211cc1f9bbe69878'
   APPLY_V21_URL: 'https://aka.doubaocdn.com/s/bMTGXuiQLi'
   APPLY_V21_SHA256: '4f964f904c22c8ed6db859e13cefa3a73dbb68f16b2959cdf323163d350bfa4a'
+  APPLY_V22_URL: 'https://aka.doubaocdn.com/s/7gciEiXvc3'
+  APPLY_V22_SHA256: '7492469d3e44a3847023cbe69e9d254e5d65fcabdad865c70efef8ae14e90834'
   APP_VERSION: '21'
 
 jobs:
@@ -108,10 +110,13 @@ jobs:
           curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v21.py "$APPLY_V21_URL"
           echo "$APPLY_V21_SHA256  /tmp/apply_v21.py" | shasum -a 256 -c -
           python3 /tmp/apply_v21.py "$PWD"
-          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 + v18 + v19 + v20 ---'
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v22.py "$APPLY_V22_URL"
+          echo "$APPLY_V22_SHA256  /tmp/apply_v22.py" | shasum -a 256 -c -
+          python3 /tmp/apply_v22.py "$PWD"
+          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 + v18 + v19 + v20 + v21 + v22 ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics + v13 (SG icon, Windows 11 only, no VM wording, one-shot boot fix) + v14 (disk grow pending path fix + auto UAC yes + self update via TrollStore root helper + auto JIT + remote update push) + v15 (entitlements via project.yml + Windows11SG rename + TrollStore JIT button + internal pairing-file JIT) + v16 (trollstorehelper discovery diag across 4 roots + LaunchServices lookup + self-test hook + longer error text) + v17 (unsandbox: platform-application + container-required=false; helper probe accepts stat-only; sandboxprobe selftest; usbmuxd per-transport errno diag) + v18 (unsandboxed app resolves its real data container Documents via container-manager metadata plist; bridge + Swift keep machines/pairing/update files in <container>/Documents; selftest logs docs=) + v19 (pin TMPDIR/HOME to the data container while unsandboxed so virtio_gpu3d shm dir, guest RAM backing and share socket are writable again; boot_status + selftest tmp diagnostics; fb_metal init logs; LAN log mirror on 0.0.0.0:18124) + v20 (black-screen root cause: MTLCreateSystemDefaultDevice() returns nil in the unsandboxed app -> EGL 3D off + fb_metal presenter dead; fb_metal now has a software presenter: display link starts for any layer, plain CALayer sublayer shows CGImage frames copied from hv_fb_display_get_frame with the cursor blended, <=40 fps, frames_presented counted; winios_log_gpu_caps logs metal diagnostics when the device is nil: uid/env/confstr dirs/MTLCopyAllDevices/IOAccelerator+AGXAccelerator IOServiceOpen)'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics + v13 (SG icon, Windows 11 only, no VM wording, one-shot boot fix) + v14 (disk grow pending path fix + auto UAC yes + self update via TrollStore root helper + auto JIT + remote update push) + v15 (entitlements via project.yml + Windows11SG rename + TrollStore JIT button + internal pairing-file JIT) + v16 (trollstorehelper discovery diag across 4 roots + LaunchServices lookup + self-test hook + longer error text) + v17 (unsandbox: platform-application + container-required=false; helper probe accepts stat-only; sandboxprobe selftest; usbmuxd per-transport errno diag) + v18 (unsandboxed app resolves its real data container Documents via container-manager metadata plist; bridge + Swift keep machines/pairing/update files in <container>/Documents; selftest logs docs=) + v19 (pin TMPDIR/HOME to the data container while unsandboxed so virtio_gpu3d shm dir, guest RAM backing and share socket are writable again; boot_status + selftest tmp diagnostics; fb_metal init logs; LAN log mirror on 0.0.0.0:18124) + v20 (black-screen root cause: MTLCreateSystemDefaultDevice() returns nil in the unsandboxed app -> EGL 3D off + fb_metal presenter dead; fb_metal now has a software presenter: display link starts for any layer, plain CALayer sublayer shows CGImage frames copied from hv_fb_display_get_frame with the cursor blended, <=40 fps, frames_presented counted; winios_log_gpu_caps logs metal diagnostics when the device is nil: uid/env/confstr dirs/MTLCopyAllDevices/IOAccelerator+AGXAccelerator IOServiceOpen) + v21 (softCfg recursive-lock fix on main-thread sync path) + v22 (VD22 entitlements signed straight from project.yml: no-container + storage-exempt.heritable + iokit-user-client-class AGX*/IOSurface*/IOMobileFramebuffer/IOAccelerator -> un-sandboxed enough that trollstorehelper enable-jit/install works on a plain icon tap, Metal device + IOSurface reachable => virtio-gpu 3D + fb_metal presenter, increased-memory-limit honoured 12GiB)'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
@@ -221,7 +226,7 @@ jobs:
           done
           ldid -Sios/WindowsiOS.entitlements "$APP/WindowsiOS"
           echo '--- entitlements ---'
-          ldid -e "$APP/WindowsiOS" | head -40
+          ldid -e "$APP/WindowsiOS" | head -60
           echo '--- Info.plist ---'
           /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist"
