@@ -10,6 +10,7 @@ on:
       - 'apply_refresh.py'
       - 'apply_hidpi.py'
       - 'apply_metalval.py'
+      - 'apply_stderrlog.py'
       - 'patch_dxmt.py'
 
 permissions:
@@ -55,10 +56,11 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply_refresh.py" "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_hidpi.py" "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_metalval.py" "$PWD"
-          echo '--- changed after adaptation + guard + refresh + hidpi + metalval ---'
+          python3 "$GITHUB_WORKSPACE/apply_stderrlog.py" "$PWD"
+          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
@@ -129,7 +131,7 @@ jobs:
           du -sh "$APP"
           ls -la "$APP" | head -40
 
-      - name: Patch DXMT binary - A8Unorm format caps drop Color/Blend/MSAA/Resolve (iPadOS 16 Metal validation)
+      - name: Patch DXMT binary - A8Unorm caps + PSO A8Unorm->R8Unorm (iPadOS 16 Metal validation)
         working-directory: work/src
         run: |
           set -euo pipefail
