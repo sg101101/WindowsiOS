@@ -40,7 +40,9 @@ env:
   APPLY_V19_SHA256: '386c1fcc8b57b3f09568d6fcc3731d38092fe5101050205847936fffc1c58b99'
   APPLY_V20_URL: 'https://aka.doubaocdn.com/s/PyJcpXUPpi'
   APPLY_V20_SHA256: 'b35af67ae204985a8a13874e90d861c60c20f74417acb917211cc1f9bbe69878'
-  APP_VERSION: '20'
+  APPLY_V21_URL: 'https://aka.doubaocdn.com/s/bMTGXuiQLi'
+  APPLY_V21_SHA256: '4f964f904c22c8ed6db859e13cefa3a73dbb68f16b2959cdf323163d350bfa4a'
+  APP_VERSION: '21'
 
 jobs:
   build:
@@ -103,6 +105,9 @@ jobs:
           curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v20.py "$APPLY_V20_URL"
           echo "$APPLY_V20_SHA256  /tmp/apply_v20.py" | shasum -a 256 -c -
           python3 /tmp/apply_v20.py "$PWD"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v21.py "$APPLY_V21_URL"
+          echo "$APPLY_V21_SHA256  /tmp/apply_v21.py" | shasum -a 256 -c -
+          python3 /tmp/apply_v21.py "$PWD"
           echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 + v18 + v19 + v20 ---'
           git status --short | head -30
           git add -A
