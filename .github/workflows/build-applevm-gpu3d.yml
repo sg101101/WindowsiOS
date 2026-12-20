@@ -50,7 +50,9 @@ env:
   APPLY_V24_SHA256: 'f0e30b09aa0b195bd32c921647ceb64be5912789f754b9f1eca1c28249af18f1'
   APPLY_V25_URL: 'https://aka.doubaocdn.com/s/Fjbx73R3UH'
   APPLY_V25_SHA256: 'c0d238ff4feba508fc27178f0ab53ab241e06a15e03fb20490ebd10e10a26c80'
-  APP_VERSION: '24'
+  APPLY_V26_URL: 'https://aka.doubaocdn.com/s/Q7Ltc7uSAy'
+  APPLY_V26_SHA256: '33bc6ad01945a6b1865ec7d9bd497e6873dd63927b1d49aaccd448579764aaa9'
+  APP_VERSION: '25'
 
 jobs:
   build:
@@ -128,6 +130,9 @@ jobs:
           curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v25.py "$APPLY_V25_URL"
           echo "$APPLY_V25_SHA256  /tmp/apply_v25.py" | shasum -a 256 -c -
           python3 /tmp/apply_v25.py "$PWD"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v26.py "$APPLY_V26_URL"
+          echo "$APPLY_V26_SHA256  /tmp/apply_v26.py" | shasum -a 256 -c -
+          python3 /tmp/apply_v26.py "$PWD"
           echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 + v16 + v17 + v18 + v19 + v20 + v21 + v22 + v23 + v24 + v25 ---'
           git status --short | head -30
           git add -A
@@ -263,18 +268,19 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish IPA to GitHub Release (public download)
+      - name: Publish IPA to GitHub Release (staging tag until verified on device)
         working-directory: work/src
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: gpu3d-staging
         run: |
           set -euo pipefail
-          gh release view gpu3d-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create gpu3d-latest --repo "$GITHUB_REPOSITORY" --title 'Windows 11 GPU3D (iPadOS 16.6.1 build)' --notes "Auto-built by Actions run ${{ github.run_number }}; source: branch gpu3d-merged"
-          gh release upload gpu3d-latest build/Windows11GPU.ipa --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view $TAG --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create $TAG --repo "$GITHUB_REPOSITORY" --title 'Windows 11 GPU3D (iPadOS 16.6.1 build)' --notes "Auto-built by Actions run ${{ github.run_number }}; source: branch gpu3d-merged"
+          gh release upload $TAG build/Windows11GPU.ipa --repo "$GITHUB_REPOSITORY" --clobber
           echo "$APP_VERSION" > build/version.txt
-          gh release upload gpu3d-latest build/version.txt --repo "$GITHUB_REPOSITORY" --clobber
-          echo "download: https://github.com/$GITHUB_REPOSITORY/releases/download/gpu3d-latest/Windows11GPU.ipa"
-          echo "update manifest: https://github.com/$GITHUB_REPOSITORY/releases/download/gpu3d-latest/version.txt ($(cat build/version.txt))"
+          gh release upload $TAG build/version.txt --repo "$GITHUB_REPOSITORY" --clobber
+          echo "download: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/Windows11GPU.ipa"
+          echo "update manifest: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/version.txt ($(cat build/version.txt))"
 
       - name: Build diagnostics (always)
         if: always()
