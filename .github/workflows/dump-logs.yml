@@ -18,13 +18,16 @@ jobs:
           set +e
           RUN=50583315233
           JOB=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs --jq '.jobs[0].id')
-          echo "job=$JOB"
-          gh api repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs > /tmp/joblog.zip
-          ls -la /tmp/joblog.zip
-          rm -rf /tmp/joblog && mkdir -p /tmp/joblog && unzip -q -o /tmp/joblog.zip -d /tmp/joblog
-          find /tmp/joblog -type f -exec ls -la {} \; > /tmp/ci_err.txt
-          printf '\n===== error lines =====\n' >> /tmp/ci_err.txt
-          grep -rniE "error|failed|exit code|unable to type|expected|cannot" /tmp/joblog | head -120 >> /tmp/ci_err.txt
+          rm -rf /tmp/joblog /tmp/ci_err.txt /tmp/dbg.txt
+          mkdir -p /tmp/joblog
+          echo "job=$JOB" > /tmp/dbg.txt
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o /tmp/joblog.zip -w 'http=%{http_code} size=%{size_download}\n' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs" >> /tmp/dbg.txt 2>&1
+          ls -la /tmp/joblog.zip >> /tmp/dbg.txt 2>&1
+          head -c 300 /tmp/joblog.zip >> /tmp/dbg.txt 2>&1
+          echo >> /tmp/dbg.txt
+          (cd /tmp/joblog && unzip -o -q /tmp/joblog.zip) >> /tmp/dbg.txt 2>&1
+          find /tmp/joblog -type f -exec ls -la {} \; | head -60 >> /tmp/dbg.txt
+          { cat /tmp/dbg.txt; printf '\n===== error lines =====\n'; grep -rniE "error|failed|exit code|unable to type|expected|cannot" /tmp/joblog | head -120; } > /tmp/ci_err.txt
           wc -c /tmp/ci_err.txt
           B64=$(base64 -w0 /tmp/ci_err.txt)
           SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt --jq '.sha' 2>/dev/null)
