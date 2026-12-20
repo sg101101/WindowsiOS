@@ -14,6 +14,7 @@ on:
       - 'apply_logsrv.py'
       - 'apply_fdlimit.py'
       - 'apply_features.py'
+      - 'apply_v13.py'
       - 'patch_dxmt.py'
 
 permissions:
@@ -25,6 +26,7 @@ env:
   APPLEVM_IPA: 'https://github.com/zktfjcksxk-spec/AppleVM/releases/download/v1.0/AppleVM-unsigned.ipa'
   ADAPT_URL: 'https://aka.doubaocdn.com/s/tmDVjMXx8a'
   FEATURES_URL: 'https://aka.doubaocdn.com/s/ydwBiK99xp'
+  APP_VERSION: '13'
 
 jobs:
   build:
@@ -65,10 +67,11 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply_fdlimit.py" "$PWD"
           curl -L --retry 4 -f -sS -o /tmp/apply_features.py "$FEATURES_URL"
           python3 /tmp/apply_features.py "$PWD"
-          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features ---'
+          python3 "$GITHUB_WORKSPACE/apply_v13.py" "$PWD"
+          echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics'
+          git commit -qm 'Merge AppleVM 3D stack (virtio-gpu 2D/3D + Neptune/DXMT) + iPadOS 16.6.1 / TrollStore adaptation + 3D boot guard + 30-120Hz slider + HiDPI default on + Metal validation off + stderr->os_log mirror + log HTTP server on 127.0.0.1:18123 + RLIMIT_NOFILE raise (fd exhaustion fix) + guard6 + disk slider 100GB-2TB with auto extend C: via WinKit helper + one-shot Windows diagnostics + v13 (SG icon, Windows 11 only, no VM wording, one-shot boot fix, in-app update via TrollStore)'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
@@ -116,6 +119,8 @@ jobs:
         run: |
           set -euo pipefail
           (cd ios && xcodegen generate --spec project.yml)
+          python3 -c "import os, plistlib; p='ios/Sources/Info.plist'; d=plistlib.load(open(p,'rb')); v=os.environ.get('APP_VERSION','1'); d['CFBundleShortVersionString']=v; d['CFBundleVersion']=v; plistlib.dump(d, open(p,'wb')); print('app version', v)"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' ios/Sources/Info.plist
           xcodebuild -project ios/WindowsiOS.xcodeproj -target WindowsiOS -configuration Release -sdk iphoneos ARCHS=arm64 ONLY_ACTIVE_ARCH=NO IPHONEOS_DEPLOYMENT_TARGET=16.0 CONFIGURATION_BUILD_DIR="$PWD/build/Release-iphoneos" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
 
       - name: Fetch 3D frameworks (from AppleVM-unsigned.ipa) and embed into app
@@ -187,7 +192,10 @@ jobs:
           set -euo pipefail
           gh release view gpu3d-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create gpu3d-latest --repo "$GITHUB_REPOSITORY" --title 'Windows 11 GPU3D (iPadOS 16.6.1 build)' --notes "Auto-built by Actions run ${{ github.run_number }}; source: branch gpu3d-merged"
           gh release upload gpu3d-latest build/Windows11GPU.ipa --repo "$GITHUB_REPOSITORY" --clobber
+          echo "$APP_VERSION" > build/version.txt
+          gh release upload gpu3d-latest build/version.txt --repo "$GITHUB_REPOSITORY" --clobber
           echo "download: https://github.com/$GITHUB_REPOSITORY/releases/download/gpu3d-latest/Windows11GPU.ipa"
+          echo "update manifest: https://github.com/$GITHUB_REPOSITORY/releases/download/gpu3d-latest/version.txt ($(cat build/version.txt))"
 
       - name: Build diagnostics (always)
         if: always()
