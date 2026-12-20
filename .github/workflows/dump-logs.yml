@@ -11,7 +11,7 @@ jobs:
   dump:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch failed job log and write error lines to ci_last_error.txt
+      - name: Fetch failed job log and commit it to ci_joblog.txt
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -19,14 +19,15 @@ jobs:
           RUN=50583315233
           JOB=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs --jq '.jobs[0].id')
           curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o /tmp/joblog.txt -w 'http=%{http_code} size=%{size_download}\n' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs"
-          wc -l /tmp/joblog.txt
-          { grep -nE 'error:|fatal error|unable to type|Command .* failed|Compiling|error ' /tmp/joblog.txt | head -150; } > /tmp/ci_err.txt
-          wc -c /tmp/ci_err.txt
-          B64=$(base64 -w0 /tmp/ci_err.txt)
-          SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt --jq '.sha' 2>/dev/null)
+          wc -c -l /tmp/joblog.txt
+          B64=$(base64 -w0 /tmp/joblog.txt)
+          SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_joblog.txt --jq '.sha' 2>/dev/null)
           if [ -n "$SHA" ]; then
-            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt -f message="ci error dump" -f content="$B64" -f sha="$SHA" -f branch=main > /dev/null
+            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_joblog.txt -f message="ci joblog dump" -f content="$B64" -f sha="$SHA" -f branch=main > /dev/null
           else
-            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt -f message="ci error dump" -f content="$B64" -f branch=main > /dev/null
+            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_joblog.txt -f message="ci joblog dump" -f content="$B64" -f branch=main > /dev/null
           fi
+          printf 'http ok size=%s\n' "$(wc -c < /tmp/joblog.txt)" > /tmp/ci_err.txt
+          T=$(base64 -w0 /tmp/ci_err.txt); SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt --jq '.sha' 2>/dev/null)
+          gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt -f message="ci error dump" -f content="$T" -f sha="$SHA" -f branch=main > /dev/null
           echo done
