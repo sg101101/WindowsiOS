@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           mkdir -p work
           cd work
-          curl -L --retry 4 -sS -o upstream.zip "$UPSTREAM_ZIP"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -sS -o upstream.zip "$UPSTREAM_ZIP"
           unzip -q -o upstream.zip
           mv WindowsiOS-0071d69* src
           cd src
@@ -54,12 +54,12 @@ jobs:
           git config user.name ci
           git add -A
           git commit -qm 'upstream ammaarreshi/WindowsiOS @0071d69'
-          curl -L --retry 4 -sS -o /tmp/applevm.zip "$APPLEVM_ZIP"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -sS -o /tmp/applevm.zip "$APPLEVM_ZIP"
           rm -rf /tmp/applevm
           unzip -q /tmp/applevm.zip -d /tmp/applevm
           git apply --whitespace=nowarn --verbose /tmp/applevm/AppleVM-main/source/windowsios-full.patch
           ls -la devices/virtio_gpu.c devices/virtio_gpu3d.c
-          curl -L --retry 4 -f -sS -o /tmp/adapt.py "$ADAPT_URL"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/adapt.py "$ADAPT_URL"
           head -c 200 /tmp/adapt.py; echo
           python3 /tmp/adapt.py "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_guard.py" "$PWD"
@@ -69,13 +69,13 @@ jobs:
           python3 "$GITHUB_WORKSPACE/apply_stderrlog.py" "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_logsrv.py" "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_fdlimit.py" "$PWD"
-          curl -L --retry 4 -f -sS -o /tmp/apply_features.py "$FEATURES_URL"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_features.py "$FEATURES_URL"
           python3 /tmp/apply_features.py "$PWD"
           python3 "$GITHUB_WORKSPACE/apply_v13.py" "$PWD"
-          curl -L --retry 4 -f -sS -o /tmp/apply_v14.py "$APPLY_V14_URL"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v14.py "$APPLY_V14_URL"
           echo "$APPLY_V14_SHA256  /tmp/apply_v14.py" | shasum -a 256 -c -
           python3 /tmp/apply_v14.py "$PWD"
-          curl -L --retry 4 -f -sS -o /tmp/apply_v15.py "$APPLY_V15_URL"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v15.py "$APPLY_V15_URL"
           echo "$APPLY_V15_SHA256  /tmp/apply_v15.py" | shasum -a 256 -c -
           python3 /tmp/apply_v15.py "$PWD"
           echo '--- changed after adaptation + guard + refresh + hidpi + metalval + stderrlog + logsrv + fdlimit + features + v13 + v14 + v15 ---'
@@ -137,7 +137,7 @@ jobs:
         working-directory: work/src
         run: |
           set -euo pipefail
-          curl -L --retry 5 -sS -o /tmp/AppleVM-unsigned.ipa "$APPLEVM_IPA"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -sS -o /tmp/AppleVM-unsigned.ipa "$APPLEVM_IPA"
           ls -lh /tmp/AppleVM-unsigned.ipa
           rm -rf /tmp/avm
           mkdir -p /tmp/avm
