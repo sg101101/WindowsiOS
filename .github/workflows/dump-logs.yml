@@ -18,16 +18,9 @@ jobs:
           set +e
           RUN=50583315233
           JOB=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs --jq '.jobs[0].id')
-          rm -rf /tmp/joblog /tmp/ci_err.txt /tmp/dbg.txt
-          mkdir -p /tmp/joblog
-          echo "job=$JOB" > /tmp/dbg.txt
-          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o /tmp/joblog.zip -w 'http=%{http_code} size=%{size_download}\n' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs" >> /tmp/dbg.txt 2>&1
-          ls -la /tmp/joblog.zip >> /tmp/dbg.txt 2>&1
-          head -c 300 /tmp/joblog.zip >> /tmp/dbg.txt 2>&1
-          echo >> /tmp/dbg.txt
-          (cd /tmp/joblog && unzip -o -q /tmp/joblog.zip) >> /tmp/dbg.txt 2>&1
-          find /tmp/joblog -type f -exec ls -la {} \; | head -60 >> /tmp/dbg.txt
-          { cat /tmp/dbg.txt; printf '\n===== error lines =====\n'; grep -rniE "error|failed|exit code|unable to type|expected|cannot" /tmp/joblog | head -120; } > /tmp/ci_err.txt
+          curl -sL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" -o /tmp/joblog.txt -w 'http=%{http_code} size=%{size_download}\n' "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs"
+          wc -l /tmp/joblog.txt
+          { grep -nE 'error:|fatal error|unable to type|Command .* failed|Compiling|error ' /tmp/joblog.txt | head -150; } > /tmp/ci_err.txt
           wc -c /tmp/ci_err.txt
           B64=$(base64 -w0 /tmp/ci_err.txt)
           SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt --jq '.sha' 2>/dev/null)
