@@ -24,7 +24,7 @@ This script:
      process: -[WinIOSBridge init] (reached from VMViewModel.init, before any
      MTLCreateSystemDefaultDevice / CAMetalLayer exists) and in
      WindowsiOSApp.init();
-  2. renames the guard state file gpu3d_guard.txt -> gpu3d_guard3.txt, so this
+  2. renames the guard state file gpu3d_guard*.txt -> gpu3d_guard6.txt, so this
      build gets one fresh 3D attempt even though an older guard says "tripped"
      (older guard files are left in place, ignored).
 
@@ -56,17 +56,17 @@ def patch(root: str) -> int:
     else:
         print("already patched: -[WinIOSBridge init]")
 
-    # 2) fresh guard file name for this build generation (guard5: first build with the
-    #    dxmt-native A8Unorm->R8Unorm pipeline-format patch + log HTTP server)
-    if "gpu3d_guard5.txt" not in s:
+    # 2) fresh guard file name for this build generation (guard6: RLIMIT_NOFILE raise + guard
+    #    settle on backgrounding; also clears the "tripped" left behind by the fd-exhausted run#8)
+    if "gpu3d_guard6.txt" not in s:
         n = 0
-        for oldname in ("gpu3d_guard4.txt", "gpu3d_guard3.txt", "gpu3d_guard.txt"):
+        for oldname in ("gpu3d_guard5.txt", "gpu3d_guard4.txt", "gpu3d_guard3.txt", "gpu3d_guard.txt"):
             n += s.count(oldname)
-            s = s.replace(oldname, "gpu3d_guard5.txt")
+            s = s.replace(oldname, "gpu3d_guard6.txt")
         assert n >= 2, f"expected >=2 guard refs, got {n}"
-        print(f"renamed guard state file ({n} refs) -> gpu3d_guard5.txt")
+        print(f"renamed guard state file ({n} refs) -> gpu3d_guard6.txt")
     else:
-        print("already renamed: guard state file (guard5)")
+        print("already renamed: guard state file (guard6)")
     bridge.write_text(s, encoding="utf-8")
 
     # 3) same env in Swift App.init (runs before any SwiftUI view / CAMetalLayer exists)
