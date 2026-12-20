@@ -56,14 +56,17 @@ def patch(root: str) -> int:
     else:
         print("already patched: -[WinIOSBridge init]")
 
-    # 2) fresh guard file name for this build generation
-    if "gpu3d_guard3.txt" not in s:
-        n = s.count("gpu3d_guard.txt")
-        assert n >= 2, f"expected >=2 gpu3d_guard.txt refs, got {n}"
-        s = s.replace("gpu3d_guard.txt", "gpu3d_guard3.txt")
-        print(f"renamed guard state file ({n} refs) -> gpu3d_guard3.txt")
+    # 2) fresh guard file name for this build generation (guard4: first build with the
+    #    dxmt-native A8Unorm->R8Unorm pipeline-format patch)
+    if "gpu3d_guard4.txt" not in s:
+        n = 0
+        for oldname in ("gpu3d_guard3.txt", "gpu3d_guard.txt"):
+            n += s.count(oldname)
+            s = s.replace(oldname, "gpu3d_guard4.txt")
+        assert n >= 2, f"expected >=2 guard refs, got {n}"
+        print(f"renamed guard state file ({n} refs) -> gpu3d_guard4.txt")
     else:
-        print("already renamed: guard state file")
+        print("already renamed: guard state file (guard4)")
     bridge.write_text(s, encoding="utf-8")
 
     # 3) same env in Swift App.init (runs before any SwiftUI view / CAMetalLayer exists)
