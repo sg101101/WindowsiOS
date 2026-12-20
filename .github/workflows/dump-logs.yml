@@ -1,0 +1,36 @@
+name: dump-prev-ci-error
+on:
+  push:
+    paths:
+      - '.github/workflows/dump-logs.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch failed job log and write error lines to ci_last_error.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          RUN=50583315233
+          JOB=$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs --jq '.jobs[0].id')
+          echo "job=$JOB"
+          gh api repos/$GITHUB_REPOSITORY/actions/jobs/$JOB/logs > /tmp/joblog.zip
+          ls -la /tmp/joblog.zip
+          rm -rf /tmp/joblog && mkdir -p /tmp/joblog && unzip -q -o /tmp/joblog.zip -d /tmp/joblog
+          find /tmp/joblog -type f -exec ls -la {} \; > /tmp/ci_err.txt
+          printf '\n===== error lines =====\n' >> /tmp/ci_err.txt
+          grep -rniE "error|failed|exit code|unable to type|expected|cannot" /tmp/joblog | head -120 >> /tmp/ci_err.txt
+          wc -c /tmp/ci_err.txt
+          B64=$(base64 -w0 /tmp/ci_err.txt)
+          SHA=$(gh api repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt --jq '.sha' 2>/dev/null)
+          if [ -n "$SHA" ]; then
+            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt -f message="ci error dump" -f content="$B64" -f sha="$SHA" -f branch=main > /dev/null
+          else
+            gh api -X PUT repos/$GITHUB_REPOSITORY/contents/ci_last_error.txt -f message="ci error dump" -f content="$B64" -f branch=main > /dev/null
+          fi
+          echo done
