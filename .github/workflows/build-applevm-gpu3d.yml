@@ -54,7 +54,9 @@ env:
   APPLY_V26_SHA256: '33bc6ad01945a6b1865ec7d9bd497e6873dd63927b1d49aaccd448579764aaa9'
   APPLY_V27_URL: 'https://aka.doubaocdn.com/s/BxZD4b0aNx'
   APPLY_V27_SHA256: '2e430b90062a774227e0a25f28b58951b09a72c654ee64c3579b166889b7f211'
-  APP_VERSION: '26'
+  APPLY_V28_URL: 'https://aka.doubaocdn.com/s/YGTfkebvQL'
+  APPLY_V28_SHA256: 'fda85fbfa03d3fc98d3dc876c7c8bf3778a28ee0469a3208dc32fb455abcd72f'
+  APP_VERSION: '28'
 
 jobs:
   build:
@@ -138,10 +140,13 @@ jobs:
           curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v27.py "$APPLY_V27_URL"
           echo "$APPLY_V27_SHA256  /tmp/apply_v27.py" | shasum -a 256 -c -
           python3 /tmp/apply_v27.py "$PWD"
+          curl -L --retry 6 --retry-all-errors --retry-delay 3 -f -sS -o /tmp/apply_v28.py "$APPLY_V28_URL"
+          echo "$APPLY_V28_SHA256  /tmp/apply_v28.py" | shasum -a 256 -c -
+          python3 /tmp/apply_v28.py "$PWD"
           echo '--- changed after patches ---'
           git status --short | head -30
           git add -A
-          git commit -qm 'AppleVM 3D stack + iPadOS 16.6.1/TrollStore adaptation + features v13..v24 + v25 log control channel + v26 EDID 120Hz modes + v27 EDID product 0x02/serial + default HV_DISPLAY_HZ=screen max fps'
+          git commit -qm 'AppleVM 3D stack + iPadOS 16.6.1/TrollStore adaptation + features v13..v24 + v25 log control channel + v26 EDID 120Hz modes + v27 EDID product 0x02/serial + default HV_DISPLAY_HZ=screen max fps + v28 presenter kick on guest flush/cursor + maxDrawableCount=2'
           git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git HEAD:refs/heads/gpu3d-merged --force
           echo 'merged editable source pushed to branch gpu3d-merged'
 
